@@ -10,8 +10,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- AOS Animation CSS -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
@@ -101,7 +99,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 <!-- Left Content -->
-                <div class="z-10" data-aos="fade-right" data-aos-duration="1000">
+                <div class="z-10">
                     <!-- Pro Tip: Free Consultation Badge -->
                     <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card text-blue-700 font-semibold text-sm mb-6">
                         <i class="fa-solid fa-gift text-cyan-500"></i> Free First Consultation
@@ -128,7 +126,7 @@
                 </div>
 
                 <!-- Right Content: Image & Mini Form -->
-                <div class="relative z-10 lg:ml-10" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
+                <div class="relative z-10 lg:ml-10">
                     <div class="relative rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(8,_112,_184,_0.15)] border border-white/40">
                         <!-- Background Image -->
                         <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Dental Clinic" class="w-full h-[520px] object-cover">
@@ -138,7 +136,7 @@
 
                         <!-- Overlay Mini Form (Glassmorphism) -->
                         <div class="absolute inset-0 flex items-end p-6">
-                            <div class="w-full p-6 rounded-2xl bg-white/20 backdrop-blur-xl border border-white/30 shadow-2xl" data-aos="fade-up" data-aos-delay="500">
+                            <div class="w-full p-6 rounded-2xl bg-white/20 backdrop-blur-xl border border-white/30 shadow-2xl">
                                 <h3 class="text-xl font-bold text-white mb-4 drop-shadow-md">Quick Booking</h3>
                                 <form id="miniForm" onsubmit="handleWhatsAppBooking(event, 'miniForm')">
                                     <div class="space-y-3">
@@ -155,7 +153,7 @@
                     </div>
                     
                     <!-- Decorative Element (Glassmorphism) -->
-                    <div class="absolute -bottom-6 -left-8 glass-card p-4 rounded-2xl shadow-xl flex items-center gap-4 hidden md:flex" data-aos="zoom-in" data-aos-delay="800">
+                    <div class="absolute -bottom-6 -left-8 glass-card p-4 rounded-2xl shadow-xl flex items-center gap-4 hidden md:flex">
                         <div class="bg-gradient-to-br from-yellow-100 to-yellow-200 p-3 rounded-full text-yellow-500 text-xl shadow-sm border border-white">
                             <i class="fa-solid fa-star"></i>
                         </div>
@@ -173,28 +171,28 @@
     <section class="py-12 relative z-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-                <div class="glass-card p-6 rounded-2xl transition-all duration-300" data-aos="fade-up" data-aos-delay="0">
+                <div class="glass-card p-6 rounded-2xl transition-all duration-300">
                     <div class="mx-auto w-16 h-16 bg-gradient-to-br from-cyan-100 to-blue-100 text-blue-600 border border-white rounded-full flex items-center justify-center text-2xl mb-4 shadow-sm transition-transform hover:scale-110">
                         <i class="fa-solid fa-user-doctor"></i>
                     </div>
                     <h4 class="font-bold text-secondary">Experienced</h4>
                     <p class="text-sm text-gray-600 mt-1 font-medium">15+ Years</p>
                 </div>
-                <div class="glass-card p-6 rounded-2xl transition-all duration-300" data-aos="fade-up" data-aos-delay="100">
+                <div class="glass-card p-6 rounded-2xl transition-all duration-300">
                     <div class="mx-auto w-16 h-16 bg-gradient-to-br from-cyan-100 to-blue-100 text-blue-600 border border-white rounded-full flex items-center justify-center text-2xl mb-4 shadow-sm transition-transform hover:scale-110">
                         <i class="fa-solid fa-microscope"></i>
                     </div>
                     <h4 class="font-bold text-secondary">Latest Tech</h4>
                     <p class="text-sm text-gray-600 mt-1 font-medium">Modern Equipments</p>
                 </div>
-                <div class="glass-card p-6 rounded-2xl transition-all duration-300" data-aos="fade-up" data-aos-delay="200">
+                <div class="glass-card p-6 rounded-2xl transition-all duration-300">
                     <div class="mx-auto w-16 h-16 bg-gradient-to-br from-cyan-100 to-blue-100 text-blue-600 border border-white rounded-full flex items-center justify-center text-2xl mb-4 shadow-sm transition-transform hover:scale-110">
                         <i class="fa-solid fa-face-smile"></i>
                     </div>
                     <h4 class="font-bold text-secondary">Pain-Free</h4>
                     <p class="text-sm text-gray-600 mt-1 font-medium">Comfortable Care</p>
                 </div>
-                <div class="glass-card p-6 rounded-2xl transition-all duration-300" data-aos="fade-up" data-aos-delay="300">
+                <div class="glass-card p-6 rounded-2xl transition-all duration-300">
                     <div class="mx-auto w-16 h-16 bg-gradient-to-br from-cyan-100 to-blue-100 text-blue-600 border border-white rounded-full flex items-center justify-center text-2xl mb-4 shadow-sm transition-transform hover:scale-110">
                         <i class="fa-solid fa-tags"></i>
                     </div>
@@ -208,7 +206,7 @@
     <!-- 4. Services Section -->
     <section id="services" class="py-20 relative z-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16" data-aos="fade-up">
+            <div class="text-center mb-16">
                 <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 to-blue-600 font-bold tracking-wider uppercase text-sm">Our Treatments</span>
                 <h2 class="text-3xl md:text-4xl font-bold text-secondary mt-2">Comprehensive Dental Services</h2>
                 <div class="w-20 h-1.5 bg-gradient-to-r from-cyan-400 to-blue-500 mx-auto mt-4 rounded-full"></div>
@@ -216,7 +214,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <!-- Service Cards (Glassmorphism) -->
-                <div class="glass-card rounded-3xl p-8 hover:-translate-y-2 transition duration-300 group" data-aos="fade-up" data-aos-delay="100">
+                <div class="glass-card rounded-3xl p-8 hover:-translate-y-2 transition duration-300 group">
                     <div class="w-16 h-16 bg-gradient-to-br from-white to-blue-50 rounded-2xl shadow-sm border border-white flex items-center justify-center text-blue-500 text-3xl mb-6 group-hover:bg-gradient-to-br group-hover:from-cyan-500 group-hover:to-blue-600 group-hover:text-white transition-all duration-300">
                         <i class="fa-solid fa-teeth"></i>
                     </div>
@@ -227,7 +225,7 @@
                     </a>
                 </div>
 
-                <div class="glass-card rounded-3xl p-8 hover:-translate-y-2 transition duration-300 group" data-aos="fade-up" data-aos-delay="200">
+                <div class="glass-card rounded-3xl p-8 hover:-translate-y-2 transition duration-300 group">
                     <div class="w-16 h-16 bg-gradient-to-br from-white to-blue-50 rounded-2xl shadow-sm border border-white flex items-center justify-center text-blue-500 text-3xl mb-6 group-hover:bg-gradient-to-br group-hover:from-cyan-500 group-hover:to-blue-600 group-hover:text-white transition-all duration-300">
                         <i class="fa-solid fa-tooth"></i>
                     </div>
@@ -238,7 +236,7 @@
                     </a>
                 </div>
 
-                <div class="glass-card rounded-3xl p-8 hover:-translate-y-2 transition duration-300 group" data-aos="fade-up" data-aos-delay="300">
+                <div class="glass-card rounded-3xl p-8 hover:-translate-y-2 transition duration-300 group">
                     <div class="w-16 h-16 bg-gradient-to-br from-white to-blue-50 rounded-2xl shadow-sm border border-white flex items-center justify-center text-blue-500 text-3xl mb-6 group-hover:bg-gradient-to-br group-hover:from-cyan-500 group-hover:to-blue-600 group-hover:text-white transition-all duration-300">
                         <i class="fa-solid fa-face-grin-beam"></i>
                     </div>
@@ -249,7 +247,7 @@
                     </a>
                 </div>
 
-                <div class="glass-card rounded-3xl p-8 hover:-translate-y-2 transition duration-300 group" data-aos="fade-up" data-aos-delay="400">
+                <div class="glass-card rounded-3xl p-8 hover:-translate-y-2 transition duration-300 group">
                     <div class="w-16 h-16 bg-gradient-to-br from-white to-blue-50 rounded-2xl shadow-sm border border-white flex items-center justify-center text-blue-500 text-3xl mb-6 group-hover:bg-gradient-to-br group-hover:from-cyan-500 group-hover:to-blue-600 group-hover:text-white transition-all duration-300">
                         <i class="fa-solid fa-wand-magic-sparkles"></i>
                     </div>
@@ -260,7 +258,7 @@
                     </a>
                 </div>
 
-                <div class="glass-card rounded-3xl p-8 hover:-translate-y-2 transition duration-300 group" data-aos="fade-up" data-aos-delay="500">
+                <div class="glass-card rounded-3xl p-8 hover:-translate-y-2 transition duration-300 group">
                     <div class="w-16 h-16 bg-gradient-to-br from-white to-blue-50 rounded-2xl shadow-sm border border-white flex items-center justify-center text-blue-500 text-3xl mb-6 group-hover:bg-gradient-to-br group-hover:from-cyan-500 group-hover:to-blue-600 group-hover:text-white transition-all duration-300">
                         <i class="fa-solid fa-screwdriver"></i>
                     </div>
@@ -272,7 +270,7 @@
                 </div>
 
                 <!-- View All CTA (Gradient Card) -->
-                <div class="bg-gradient-to-br from-cyan-500 via-blue-500 to-blue-700 rounded-3xl p-8 flex flex-col items-center justify-center text-center shadow-xl shadow-blue-500/20 text-white group cursor-pointer border border-white/20 hover:scale-[1.02] transition-transform duration-300" data-aos="zoom-in" data-aos-delay="600" onclick="document.getElementById('appointment').scrollIntoView();">
+                <div class="bg-gradient-to-br from-cyan-500 via-blue-500 to-blue-700 rounded-3xl p-8 flex flex-col items-center justify-center text-center shadow-xl shadow-blue-500/20 text-white group cursor-pointer border border-white/20 hover:scale-[1.02] transition-transform duration-300" onclick="document.getElementById('appointment').scrollIntoView();">
                     <div class="w-20 h-20 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center text-4xl mb-4 border border-white/30 group-hover:rotate-12 transition duration-300 shadow-inner">
                         <i class="fa-regular fa-calendar-check"></i>
                     </div>
@@ -291,13 +289,13 @@
         <div class="absolute bottom-[-50%] right-[-10%] w-64 h-64 bg-white/20 rounded-full blur-2xl pointer-events-none"></div>
         
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col md:flex-row items-center justify-between text-center md:text-left gap-6">
-            <div data-aos="fade-right">
+            <div>
                 <h2 class="text-2xl md:text-3xl font-bold text-white mb-2 flex items-center justify-center md:justify-start gap-3 drop-shadow-md">
                     <i class="fa-solid fa-triangle-exclamation animate-pulse text-yellow-300"></i> Severe Tooth Pain?
                 </h2>
                 <p class="text-red-50 text-lg font-medium">Get immediate help. We accommodate dental emergencies.</p>
             </div>
-            <a href="tel:+919876543210" data-aos="fade-left" class="inline-flex items-center gap-3 bg-white/90 backdrop-blur-md border border-white text-red-600 font-bold px-8 py-4 rounded-full shadow-2xl hover:bg-white transition transform hover:scale-105 text-lg">
+            <a href="tel:+919876543210" class="inline-flex items-center gap-3 bg-white/90 backdrop-blur-md border border-white text-red-600 font-bold px-8 py-4 rounded-full shadow-2xl hover:bg-white transition transform hover:scale-105 text-lg">
                 <div class="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center">
                     <i class="fa-solid fa-phone"></i>
                 </div>
@@ -311,14 +309,14 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="glass-card rounded-[2.5rem] overflow-hidden">
                 <div class="grid grid-cols-1 md:grid-cols-2">
-                    <div class="h-80 md:h-auto relative" data-aos="fade-right">
+                    <div class="h-80 md:h-auto relative">
                         <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Dr. Sharma" class="w-full h-full object-cover">
                         <!-- Glass overlay text on image -->
                         <div class="absolute bottom-6 left-6 right-6 bg-white/30 backdrop-blur-md border border-white/40 p-4 rounded-2xl text-white shadow-lg hidden md:block">
                             <p class="font-bold text-lg drop-shadow-md">"My mission is to create confident smiles, pain-free."</p>
                         </div>
                     </div>
-                    <div class="p-8 md:p-12 lg:p-16 flex flex-col justify-center" data-aos="fade-left">
+                    <div class="p-8 md:p-12 lg:p-16 flex flex-col justify-center">
                         <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 to-blue-600 font-bold tracking-wider uppercase text-sm mb-2">Meet Your Dentist</span>
                         <h2 class="text-3xl md:text-4xl font-bold text-secondary mb-2">Dr. Amit Sharma</h2>
                         <p class="text-blue-600 font-semibold mb-6">BDS, MDS (Endodontics) | 12+ Years Experience</p>
@@ -342,7 +340,7 @@
     <!-- 6.5 Doctor Achievements / Certificates -->
     <section id="achievements" class="py-16 relative z-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-12" data-aos="fade-up">
+            <div class="text-center mb-12">
                 <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 to-blue-600 font-bold tracking-wider uppercase text-sm">Excellence in Dentistry</span>
                 <h2 class="text-3xl md:text-4xl font-bold text-secondary mt-2">Certifications & Awards</h2>
                 <div class="w-20 h-1.5 bg-gradient-to-r from-cyan-400 to-blue-500 mx-auto mt-4 rounded-full"></div>
@@ -350,28 +348,28 @@
             
             <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
                 <!-- Cert Cards (Glassmorphism) -->
-                <div class="glass-card p-5 rounded-3xl flex flex-col items-center text-center group" data-aos="fade-up" data-aos-delay="100">
+                <div class="glass-card p-5 rounded-3xl flex flex-col items-center text-center group">
                     <div class="h-40 w-full mb-4 overflow-hidden rounded-2xl bg-white/80 flex items-center justify-center p-3 border border-white shadow-inner">
                         <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=400&q=80" alt="Invisalign Certified" class="max-h-full max-w-full object-contain group-hover:scale-110 transition duration-500">
                     </div>
                     <h4 class="font-bold text-secondary text-sm">Invisalign Certified</h4>
                     <p class="text-xs text-blue-600 font-medium mt-1">Awarded 2023</p>
                 </div>
-                <div class="glass-card p-5 rounded-3xl flex flex-col items-center text-center group" data-aos="fade-up" data-aos-delay="200">
+                <div class="glass-card p-5 rounded-3xl flex flex-col items-center text-center group">
                     <div class="h-40 w-full mb-4 overflow-hidden rounded-2xl bg-white/80 flex items-center justify-center p-3 border border-white shadow-inner">
                         <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=400&q=80" alt="Best Endodontist" class="max-h-full max-w-full object-contain group-hover:scale-110 transition duration-500">
                     </div>
                     <h4 class="font-bold text-secondary text-sm">Best Endodontist</h4>
                     <p class="text-xs text-blue-600 font-medium mt-1">IDA</p>
                 </div>
-                <div class="glass-card p-5 rounded-3xl flex flex-col items-center text-center group" data-aos="fade-up" data-aos-delay="300">
+                <div class="glass-card p-5 rounded-3xl flex flex-col items-center text-center group">
                     <div class="h-40 w-full mb-4 overflow-hidden rounded-2xl bg-white/80 flex items-center justify-center p-3 border border-white shadow-inner">
                         <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=400&q=80" alt="Advanced Implantology" class="max-h-full max-w-full object-contain group-hover:scale-110 transition duration-500">
                     </div>
                     <h4 class="font-bold text-secondary text-sm">Advanced Implantology</h4>
                     <p class="text-xs text-blue-600 font-medium mt-1">Global Dental Council</p>
                 </div>
-                <div class="glass-card p-5 rounded-3xl flex flex-col items-center text-center group" data-aos="fade-up" data-aos-delay="400">
+                <div class="glass-card p-5 rounded-3xl flex flex-col items-center text-center group">
                     <div class="h-40 w-full mb-4 overflow-hidden rounded-2xl bg-white/80 flex items-center justify-center p-3 border border-white shadow-inner">
                         <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=400&q=80" alt="Master's Degree" class="max-h-full max-w-full object-contain group-hover:scale-110 transition duration-500">
                     </div>
@@ -385,14 +383,14 @@
     <!-- 7. Before / After Gallery -->
     <section class="py-20 relative z-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-12" data-aos="fade-up">
+            <div class="text-center mb-12">
                 <h2 class="text-3xl md:text-4xl font-bold text-secondary">Smile Transformations</h2>
                 <p class="text-gray-600 font-medium mt-4 max-w-2xl mx-auto">Real results from our actual patients.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <!-- Gallery Item 1 -->
-                <div class="relative rounded-3xl overflow-hidden shadow-xl border border-white/50 group" data-aos="fade-up" data-aos-delay="100">
+                <div class="relative rounded-3xl overflow-hidden shadow-xl border border-white/50 group">
                     <div class="flex">
                         <div class="w-1/2 relative border-r-2 border-white/50">
                             <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=400&q=80" alt="Before" class="w-full h-72 object-cover filter brightness-90">
@@ -408,7 +406,7 @@
                     </div>
                 </div>
                 <!-- Gallery Item 2 -->
-                <div class="relative rounded-3xl overflow-hidden shadow-xl border border-white/50 group" data-aos="fade-up" data-aos-delay="200">
+                <div class="relative rounded-3xl overflow-hidden shadow-xl border border-white/50 group">
                     <div class="flex">
                         <div class="w-1/2 relative border-r-2 border-white/50">
                             <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=400&q=80" alt="Before" class="w-full h-72 object-cover filter brightness-90">
@@ -430,7 +428,7 @@
     <!-- 8. Patient Reviews -->
     <section id="reviews" class="py-20 relative z-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16" data-aos="fade-up">
+            <div class="text-center mb-16">
                 <h2 class="text-3xl md:text-4xl font-bold text-secondary">What Our Patients Say</h2>
                 <div class="flex justify-center items-center gap-2 mt-4 glass-card inline-flex px-6 py-2 rounded-full mx-auto">
                     <div class="flex text-yellow-400 text-lg drop-shadow-sm">
@@ -442,7 +440,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <!-- Review Glass Cards -->
-                <div class="glass-card p-8 rounded-3xl relative" data-aos="fade-up" data-aos-delay="100">
+                <div class="glass-card p-8 rounded-3xl relative">
                     <i class="fa-solid fa-quote-right absolute top-6 right-8 text-5xl text-blue-500/10"></i>
                     <div class="flex text-yellow-400 text-sm mb-4 drop-shadow-sm">
                         <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
@@ -456,7 +454,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="glass-card p-8 rounded-3xl relative" data-aos="fade-up" data-aos-delay="200">
+                <div class="glass-card p-8 rounded-3xl relative">
                     <i class="fa-solid fa-quote-right absolute top-6 right-8 text-5xl text-blue-500/10"></i>
                     <div class="flex text-yellow-400 text-sm mb-4 drop-shadow-sm">
                         <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
@@ -470,7 +468,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="glass-card p-8 rounded-3xl relative" data-aos="fade-up" data-aos-delay="300">
+                <div class="glass-card p-8 rounded-3xl relative">
                     <i class="fa-solid fa-quote-right absolute top-6 right-8 text-5xl text-blue-500/10"></i>
                     <div class="flex text-yellow-400 text-sm mb-4 drop-shadow-sm">
                         <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
@@ -496,7 +494,7 @@
         
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <!-- Main Glassmorphism Form Container -->
-            <div class="bg-white/10 backdrop-blur-2xl border border-white/30 rounded-[2.5rem] shadow-[0_30px_60px_rgba(0,0,0,0.3)] overflow-hidden p-8 md:p-14" data-aos="zoom-in" data-aos-duration="800">
+            <div class="bg-white/10 backdrop-blur-2xl border border-white/30 rounded-[2.5rem] shadow-[0_30px_60px_rgba(0,0,0,0.3)] overflow-hidden p-8 md:p-14">
                 <div class="text-center mb-10">
                     <h2 class="text-3xl md:text-5xl font-bold text-white mb-4 drop-shadow-md">Book Your Appointment</h2>
                     <p class="text-blue-100 text-lg font-medium">Fill out the form below and our team will get back to you instantly via WhatsApp.</p>
@@ -548,7 +546,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
                 <!-- Info -->
-                <div data-aos="fade-right">
+                <div>
                     <h2 class="text-3xl font-bold text-secondary mb-8">Visit Our Clinic</h2>
                     
                     <div class="space-y-6">
@@ -587,7 +585,7 @@
                 </div>
 
                 <!-- Map iframe placeholder -->
-                <div class="h-[450px] rounded-3xl overflow-hidden shadow-xl border border-white/50 bg-white/40 backdrop-blur-md p-2" data-aos="fade-left">
+                <div class="h-[450px] rounded-3xl overflow-hidden shadow-xl border border-white/50 bg-white/40 backdrop-blur-md p-2">
                     <iframe class="rounded-2xl w-full h-full" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15082.350624773822!2d72.82596895!3d19.13632495!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7b61b42ab11b5%3A0x6b42b6623e1f13b6!2sAndheri%20West%2C%20Mumbai%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1698240000000!5m2!1sen!2sin" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                 </div>
             </div>
@@ -595,7 +593,7 @@
     </section>
 
     <!-- 12. Footer -->
-    <footer class="bg-gradient-to-b from-secondary to-slate-900 pt-16 pb-24 md:pb-8 text-white relative border-t border-slate-800" data-aos="fade-up">
+    <footer class="bg-gradient-to-b from-secondary to-slate-900 pt-16 pb-24 md:pb-8 text-white relative border-t border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 border-b border-white/10 pb-12 mb-8">
                 <!-- Brand -->
@@ -684,18 +682,8 @@
         <i class="fa-brands fa-whatsapp"></i>
     </a>
 
-    <!-- AOS Animation JS -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    
     <!-- JavaScript for Interactivity -->
     <script>
-        // Initialize AOS animations
-        AOS.init({
-            duration: 800, // values from 0 to 3000, with step 50ms
-            once: true,    // whether animation should happen only once - while scrolling down
-            offset: 50,    // offset (in px) from the original trigger point
-        });
-
         // 1. Mobile Menu Toggle
         const mobileBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
