@@ -3,146 +3,242 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SmileCare Dental Clinic | Advanced Dental Care</title>
+    <title>SmileCare Dental Clinic | Premium & Painless Dental Care</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Using a Serif font for headings for a premium medical feel, and Sans-serif for readability -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    fontFamily: { 
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    },
                     colors: {
-                        primary: '#0ea5e9',
-                        primaryDark: '#0284c7',
-                        secondary: '#0f172a',
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            900: '#0c4a6e',
+                        }
                     }
                 }
             }
         }
     </script>
     <style>
-        .hide-scrollbar::-webkit-scrollbar { display: none; }
-        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        
-        .glass-card {
-            background: rgba(255, 255, 255, 0.6);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.8);
-            box-shadow: 0 8px 32px 0 rgba(14, 165, 233, 0.05);
-            transform: translateZ(0);
-            -webkit-transform: translateZ(0);
-            will-change: transform, backdrop-filter;
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Scroll Reveal Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
         }
-        .glass-card:hover {
-            background: rgba(255, 255, 255, 0.8);
-            box-shadow: 0 12px 40px 0 rgba(14, 165, 233, 0.1);
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Before/After Slider specific styles */
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+            border-radius: 1.5rem;
+        }
+        .slider-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .slider-img-before {
+            clip-path: inset(0 50% 0 0);
+            z-index: 2;
+        }
+        .slider-input {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            z-index: 3;
+            cursor: pointer;
+        }
+        .slider-line {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 4px;
+            background: white;
+            z-index: 2;
+            pointer-events: none;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+        }
+        .slider-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0284c7;
+            z-index: 2;
+            pointer-events: none;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        /* Prevent text selection globally (optional but helps prevent copying) */
+        body {
+            -webkit-user-select: none; /* Safari */
+            -ms-user-select: none; /* IE 10 and IE 11 */
+            user-select: none; /* Standard syntax */
+        }
+        /* Allow selection in input fields and textareas so forms still work */
+        input, textarea {
+            -webkit-user-select: auto;
+            -ms-user-select: auto;
+            user-select: auto;
         }
     </style>
 </head>
-<body class="font-sans text-gray-700 antialiased pt-20 overflow-x-hidden relative">
+<body class="font-sans text-gray-600 antialiased bg-slate-50 overflow-x-hidden">
 
-    <div class="fixed inset-0 z-[-1] bg-gradient-to-br from-blue-50 via-slate-50 to-cyan-50 transform-gpu"></div>
-    <div class="fixed top-[-10%] left-[-10%] w-96 h-96 bg-cyan-300/40 rounded-full blur-3xl z-[-1] pointer-events-none transform-gpu"></div>
-    <div class="fixed top-[20%] right-[-5%] w-96 h-96 bg-blue-300/40 rounded-full blur-3xl z-[-1] pointer-events-none transform-gpu"></div>
-    <div class="fixed bottom-[-10%] left-[20%] w-96 h-96 bg-teal-200/40 rounded-full blur-3xl z-[-1] pointer-events-none transform-gpu"></div>
+    <!-- Top Emergency Bar with Gradient -->
+    <div class="bg-gradient-to-r from-rose-600 to-red-500 text-white text-sm font-medium py-2 px-4 text-center z-50 relative shadow-md">
+        <span class="flex items-center justify-center gap-2">
+            <i class="fa-solid fa-tooth animate-bounce"></i> 
+            Experiencing Severe Tooth Pain? <a href="tel:+919876543210" class="underline font-bold ml-1 hover:text-rose-200">Call our 24/7 Emergency Line: +91 98765 43210</a>
+        </span>
+    </div>
 
-    <header id="header" class="fixed top-0 left-0 w-full bg-white/70 backdrop-blur-lg border-b border-white/50 shadow-sm z-50 transition-all duration-300 transform-gpu">
+    <!-- Navigation -->
+    <header id="header" class="sticky top-0 w-full bg-white/90 backdrop-blur-md border-b border-gray-100 shadow-sm z-50 transition-all duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
-                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer">
-                    <i class="fa-solid fa-tooth text-3xl text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 to-blue-600"></i>
-                    <span class="font-bold text-2xl text-secondary">Smile<span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 to-blue-600">Care</span></span>
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="w-10 h-10 bg-gradient-to-br from-brand-500 to-brand-600 rounded-xl flex items-center justify-center text-white text-xl shadow-md">
+                        <i class="fa-solid fa-tooth"></i>
+                    </div>
+                    <span class="font-bold text-2xl text-slate-800 tracking-tight">Smile<span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-cyan-500">Care</span></span>
                 </div>
+                
+                <!-- Desktop Menu -->
                 <nav class="hidden md:flex space-x-8">
-                    <a href="#home" class="text-gray-700 hover:text-blue-600 font-medium transition">Home</a>
-                    <a href="#services" class="text-gray-700 hover:text-blue-600 font-medium transition">Services</a>
-                    <a href="#about" class="text-gray-700 hover:text-blue-600 font-medium transition">About</a>
-                    <a href="#reviews" class="text-gray-700 hover:text-blue-600 font-medium transition">Reviews</a>
-                    <a href="#contact" class="text-gray-700 hover:text-blue-600 font-medium transition">Contact</a>
+                    <a href="#services" class="text-slate-600 hover:text-brand-600 font-medium transition">Services</a>
+                    <a href="#about" class="text-slate-600 hover:text-brand-600 font-medium transition">Meet the Doctor</a>
+                    <a href="#results" class="text-slate-600 hover:text-brand-600 font-medium transition">Our Results</a>
+                    <a href="#reviews" class="text-slate-600 hover:text-brand-600 font-medium transition">Reviews</a>
+                    <a href="#faq" class="text-slate-600 hover:text-brand-600 font-medium transition">FAQ</a>
                 </nav>
+
+                <!-- CTA Button -->
                 <div class="hidden md:flex">
-                    <a href="#appointment" class="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white px-6 py-2.5 rounded-full font-semibold transition shadow-lg shadow-blue-500/30 transform hover:-translate-y-0.5 border border-white/20">
-                        Book Appointment
+                    <a href="#appointment" class="bg-gradient-to-r from-brand-600 to-brand-500 hover:from-brand-700 hover:to-brand-600 text-white px-6 py-2.5 rounded-full font-semibold transition-all shadow-lg shadow-brand-500/30">
+                        Book Free Consultation
                     </a>
                 </div>
+
+                <!-- Mobile menu button -->
                 <div class="md:hidden flex items-center">
-                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-blue-600 focus:outline-none text-2xl">
+                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-brand-600 focus:outline-none text-2xl p-2">
                         <i class="fa-solid fa-bars"></i>
                     </button>
                 </div>
             </div>
         </div>
-        <div id="mobile-menu" class="hidden md:hidden bg-white/90 backdrop-blur-xl border-t border-white/50 transform-gpu">
-            <div class="px-4 pt-2 pb-6 space-y-2 shadow-lg">
-                <a href="#home" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-white/50 rounded-md">Home</a>
-                <a href="#services" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-white/50 rounded-md">Services</a>
-                <a href="#about" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-white/50 rounded-md">About</a>
-                <a href="#reviews" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-white/50 rounded-md">Reviews</a>
-                <a href="#appointment" class="block mt-4 text-center bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-3 py-3 rounded-md font-medium shadow-md">Book Appointment</a>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-xl">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#services" class="block px-3 py-2 text-base font-medium text-slate-600 hover:text-brand-600 hover:bg-slate-50 rounded-md">Services</a>
+                <a href="#about" class="block px-3 py-2 text-base font-medium text-slate-600 hover:text-brand-600 hover:bg-slate-50 rounded-md">About</a>
+                <a href="#results" class="block px-3 py-2 text-base font-medium text-slate-600 hover:text-brand-600 hover:bg-slate-50 rounded-md">Results</a>
+                <a href="#reviews" class="block px-3 py-2 text-base font-medium text-slate-600 hover:text-brand-600 hover:bg-slate-50 rounded-md">Reviews</a>
+                <a href="#appointment" class="block mt-4 text-center bg-gradient-to-r from-brand-600 to-brand-500 text-white px-3 py-3 rounded-md font-medium shadow-md">Book Appointment</a>
             </div>
         </div>
     </header>
 
-    <section id="home" class="relative pt-12 pb-20 lg:pt-20 lg:pb-28 overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+    <!-- Hero Section with Background Gradient -->
+    <section class="relative pt-12 pb-20 lg:pt-24 lg:pb-32 overflow-hidden bg-gradient-to-br from-brand-50 via-white to-cyan-50">
+        <!-- Subtle background decoration -->
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-bl from-brand-100/50 to-transparent rounded-l-[100px] z-0 hidden lg:block"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                <div class="z-10">
-                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card text-blue-700 font-semibold text-sm mb-6">
-                        <i class="fa-solid fa-gift text-cyan-500"></i> Free First Consultation
+                <!-- Text Content -->
+                <div class="reveal">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 backdrop-blur text-brand-600 font-semibold text-sm mb-6 border border-blue-100 shadow-sm">
+                        <i class="fa-solid fa-star text-yellow-400"></i> Rated 4.9/5 by 500+ Patients
                     </div>
                     
-                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-secondary leading-tight mb-6">
-                        Advanced Dental Care in <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 to-blue-600">Mumbai</span>
+                    <!-- Gradient Headline -->
+                    <h1 class="font-serif text-5xl md:text-6xl lg:text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-slate-900 via-brand-800 to-brand-600 leading-[1.1] mb-6">
+                        Your Journey to a <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-cyan-400">Confident Smile</span> Starts Here.
                     </h1>
-                    <p class="text-lg text-gray-600 mb-8 max-w-lg font-medium">
-                        Experience world-class, painless dental treatments with our 15+ years experienced team. Your perfect smile starts here.
+                    <p class="text-lg text-slate-600 mb-8 max-w-lg font-medium leading-relaxed">
+                        Experience world-class, completely painless dental treatments in Mumbai. Equipped with the latest technology to ensure your absolute comfort.
                     </p>
                     
-                    <div class="flex flex-col sm:flex-row gap-4">
-                        <a href="#appointment" class="flex justify-center items-center px-8 py-3.5 border border-white/20 text-base font-medium rounded-full shadow-xl shadow-blue-500/20 text-white bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 transition transform hover:-translate-y-1">
-                            Book Appointment
+                    <div class="flex flex-col sm:flex-row gap-4 mb-10">
+                        <a href="#appointment" class="flex justify-center items-center px-8 py-4 text-lg font-semibold rounded-full shadow-xl shadow-brand-500/20 text-white bg-gradient-to-r from-brand-600 to-brand-500 hover:from-brand-700 hover:to-brand-600 transition-all hover:-translate-y-1">
+                            Book Your Visit
                         </a>
-                        <a href="tel:+919876543210" class="flex justify-center items-center px-8 py-3.5 text-base font-medium rounded-full text-secondary hover:text-blue-600 transition glass-card group">
-                            <div class="w-8 h-8 rounded-full bg-white flex items-center justify-center mr-3 shadow-sm text-blue-500 group-hover:scale-110 transition">
-                                <i class="fa-solid fa-phone"></i>
-                            </div>
-                            Call Now
+                        <a href="tel:+919876543210" class="flex justify-center items-center px-8 py-4 text-lg font-semibold rounded-full text-slate-700 bg-white border border-slate-200 hover:border-brand-500 hover:text-brand-600 shadow-sm transition-all">
+                            <i class="fa-solid fa-phone mr-2 text-brand-500"></i> Call Now
                         </a>
+                    </div>
+
+                    <!-- Trust Indicators -->
+                    <div class="flex items-center gap-6 pt-6 border-t border-brand-200/50">
+                        <div class="flex -space-x-3">
+                            <img class="w-10 h-10 rounded-full border-2 border-white" src="https://i.pravatar.cc/100?img=1" alt="Patient">
+                            <img class="w-10 h-10 rounded-full border-2 border-white" src="https://i.pravatar.cc/100?img=2" alt="Patient">
+                            <img class="w-10 h-10 rounded-full border-2 border-white" src="https://i.pravatar.cc/100?img=3" alt="Patient">
+                            <div class="w-10 h-10 rounded-full border-2 border-white bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center text-xs font-bold text-slate-600">+5k</div>
+                        </div>
+                        <div class="text-sm font-medium text-slate-600">
+                            Trusted by 5,000+<br>Happy Patients
+                        </div>
                     </div>
                 </div>
 
-                <div class="relative z-10 lg:ml-10">
-                    <div class="relative rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(8,_112,_184,_0.15)] border border-white/40 transform-gpu">
-                        <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Dental Clinic" class="w-full h-[520px] object-cover">
+                <!-- Hero Image / Form -->
+                <div class="relative reveal lg:ml-10">
+                    <div class="rounded-3xl overflow-hidden shadow-2xl relative border border-white/50">
+                        <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Modern Dental Clinic" class="w-full h-[600px] object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent"></div>
                         
-                        <div class="absolute inset-0 bg-gradient-to-t from-secondary/80 via-secondary/20 to-transparent"></div>
-
-                        <div class="absolute inset-0 flex items-end p-6">
-                            <div class="w-full p-6 rounded-2xl bg-white/20 backdrop-blur-xl border border-white/30 shadow-2xl transform-gpu">
-                                <h3 class="text-xl font-bold text-white mb-4 drop-shadow-md">Quick Booking</h3>
-                                <form id="miniForm" onsubmit="handleWhatsAppBooking(event, 'miniForm')">
-                                    <div class="space-y-3">
-                                        <input type="text" id="mini-name" placeholder="Your Name" required class="w-full px-4 py-2.5 rounded-xl border border-white/40 bg-white/50 backdrop-blur-sm focus:bg-white focus:ring-2 focus:ring-cyan-400 outline-none transition placeholder-gray-500 text-gray-800 shadow-inner transform-gpu">
-                                        <input type="tel" id="mini-phone" placeholder="Phone Number" required class="w-full px-4 py-2.5 rounded-xl border border-white/40 bg-white/50 backdrop-blur-sm focus:bg-white focus:ring-2 focus:ring-cyan-400 outline-none transition placeholder-gray-500 text-gray-800 shadow-inner transform-gpu">
-                                        <input type="date" id="mini-date" required class="w-full px-4 py-2.5 rounded-xl border border-white/40 bg-white/50 backdrop-blur-sm focus:bg-white focus:ring-2 focus:ring-cyan-400 outline-none transition text-gray-700 shadow-inner transform-gpu">
-                                        <button type="submit" class="w-full bg-gradient-to-r from-green-400 to-emerald-500 hover:from-green-500 hover:to-emerald-600 text-white font-bold py-3 rounded-xl transition flex justify-center items-center gap-2 shadow-lg border border-white/20 transform hover:-translate-y-0.5">
-                                            <i class="fa-brands fa-whatsapp text-xl drop-shadow-md"></i> Book via WhatsApp
-                                        </button>
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="absolute -bottom-6 -left-8 glass-card p-4 rounded-2xl shadow-xl flex items-center gap-4 hidden md:flex">
-                        <div class="bg-gradient-to-br from-yellow-100 to-yellow-200 p-3 rounded-full text-yellow-500 text-xl shadow-sm border border-white">
-                            <i class="fa-solid fa-star"></i>
-                        </div>
-                        <div>
-                            <p class="text-sm font-bold text-secondary">4.9/5 Rating</p>
-                            <p class="text-xs text-gray-600 font-medium">From 500+ Patients</p>
+                        <!-- Floating Card -->
+                        <div class="absolute bottom-6 left-6 right-6 bg-white/95 backdrop-blur p-6 rounded-2xl shadow-xl border border-white/50">
+                            <h3 class="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-slate-900 to-brand-700 mb-2">Need a quick consultation?</h3>
+                            <p class="text-sm text-slate-500 mb-4">Leave your number and we'll call you back in 5 mins.</p>
+                            <form id="heroForm" onsubmit="handleQuickCall(event)" class="flex gap-2">
+                                <input type="tel" id="hero-phone" required placeholder="Phone Number" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition-all text-slate-700 bg-slate-50">
+                                <button type="submit" class="bg-gradient-to-r from-brand-600 to-brand-500 hover:from-brand-700 hover:to-brand-600 text-white px-6 py-3 rounded-xl font-semibold transition-all whitespace-nowrap shadow-md">
+                                    Call Me
+                                </button>
+                            </form>
                         </div>
                     </div>
                 </div>
@@ -150,161 +246,202 @@
         </div>
     </section>
 
-    <section class="py-12 relative z-10">
+    <!-- Why Choose Us Grid -->
+    <section class="py-16 bg-white border-t border-slate-100 relative z-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-                <div class="glass-card p-6 rounded-2xl transition-all duration-300">
-                    <div class="mx-auto w-16 h-16 bg-gradient-to-br from-cyan-100 to-blue-100 text-blue-600 border border-white rounded-full flex items-center justify-center text-2xl mb-4 shadow-sm transition-transform hover:scale-110">
-                        <i class="fa-solid fa-user-doctor"></i>
-                    </div>
-                    <h4 class="font-bold text-secondary">Experienced</h4>
-                    <p class="text-sm text-gray-600 mt-1 font-medium">15+ Years</p>
-                </div>
-                <div class="glass-card p-6 rounded-2xl transition-all duration-300">
-                    <div class="mx-auto w-16 h-16 bg-gradient-to-br from-cyan-100 to-blue-100 text-blue-600 border border-white rounded-full flex items-center justify-center text-2xl mb-4 shadow-sm transition-transform hover:scale-110">
-                        <i class="fa-solid fa-microscope"></i>
-                    </div>
-                    <h4 class="font-bold text-secondary">Latest Tech</h4>
-                    <p class="text-sm text-gray-600 mt-1 font-medium">Modern Equipments</p>
-                </div>
-                <div class="glass-card p-6 rounded-2xl transition-all duration-300">
-                    <div class="mx-auto w-16 h-16 bg-gradient-to-br from-cyan-100 to-blue-100 text-blue-600 border border-white rounded-full flex items-center justify-center text-2xl mb-4 shadow-sm transition-transform hover:scale-110">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="reveal bg-gradient-to-b from-slate-50 to-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-all hover:-translate-y-1">
+                    <div class="w-14 h-14 mx-auto bg-gradient-to-br from-brand-100 to-brand-50 text-brand-600 rounded-full flex items-center justify-center text-2xl mb-4 border border-brand-100">
                         <i class="fa-solid fa-face-smile"></i>
                     </div>
-                    <h4 class="font-bold text-secondary">Pain-Free</h4>
-                    <p class="text-sm text-gray-600 mt-1 font-medium">Comfortable Care</p>
+                    <h4 class="font-bold text-slate-900 text-lg">100% Painless</h4>
+                    <p class="text-sm text-slate-500 mt-2">Advanced anesthesia techniques for zero discomfort.</p>
                 </div>
-                <div class="glass-card p-6 rounded-2xl transition-all duration-300">
-                    <div class="mx-auto w-16 h-16 bg-gradient-to-br from-cyan-100 to-blue-100 text-blue-600 border border-white rounded-full flex items-center justify-center text-2xl mb-4 shadow-sm transition-transform hover:scale-110">
-                        <i class="fa-solid fa-tags"></i>
+                <div class="reveal bg-gradient-to-b from-slate-50 to-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-all hover:-translate-y-1" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 mx-auto bg-gradient-to-br from-brand-100 to-brand-50 text-brand-600 rounded-full flex items-center justify-center text-2xl mb-4 border border-brand-100">
+                        <i class="fa-solid fa-microscope"></i>
                     </div>
-                    <h4 class="font-bold text-secondary">Affordable</h4>
-                    <p class="text-sm text-gray-600 mt-1 font-medium">Transparent Pricing</p>
+                    <h4 class="font-bold text-slate-900 text-lg">Modern Tech</h4>
+                    <p class="text-sm text-slate-500 mt-2">3D Scanners and lasers for precise treatments.</p>
+                </div>
+                <div class="reveal bg-gradient-to-b from-slate-50 to-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-all hover:-translate-y-1" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 mx-auto bg-gradient-to-br from-brand-100 to-brand-50 text-brand-600 rounded-full flex items-center justify-center text-2xl mb-4 border border-brand-100">
+                        <i class="fa-solid fa-user-doctor"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-lg">Expert Team</h4>
+                    <p class="text-sm text-slate-500 mt-2">MDS Specialists with 15+ years of experience.</p>
+                </div>
+                <div class="reveal bg-gradient-to-b from-slate-50 to-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-all hover:-translate-y-1" style="transition-delay: 300ms;">
+                    <div class="w-14 h-14 mx-auto bg-gradient-to-br from-brand-100 to-brand-50 text-brand-600 rounded-full flex items-center justify-center text-2xl mb-4 border border-brand-100">
+                        <i class="fa-solid fa-credit-card"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-lg">Easy EMIs</h4>
+                    <p class="text-sm text-slate-500 mt-2">0% Interest payment plans available for major work.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="services" class="py-20 relative z-10">
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-gradient-to-b from-slate-50 to-white relative z-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 to-blue-600 font-bold tracking-wider uppercase text-sm">Our Treatments</span>
-                <h2 class="text-3xl md:text-4xl font-bold text-secondary mt-2">Comprehensive Dental Services</h2>
-                <div class="w-20 h-1.5 bg-gradient-to-r from-cyan-400 to-blue-500 mx-auto mt-4 rounded-full"></div>
+            <div class="text-center mb-16 reveal">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-cyan-500 font-bold tracking-wider uppercase text-sm">Comprehensive Care</span>
+                <h2 class="font-serif text-3xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-slate-900 to-brand-800 mt-3 mb-4">Our Dental Services</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto text-lg">We offer a full spectrum of dental treatments under one roof, personalized to your unique needs.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <div class="glass-card rounded-3xl p-8 hover:-translate-y-2 transition duration-300 group">
-                    <div class="w-16 h-16 bg-gradient-to-br from-white to-blue-50 rounded-2xl shadow-sm border border-white flex items-center justify-center text-blue-500 text-3xl mb-6 group-hover:bg-gradient-to-br group-hover:from-cyan-500 group-hover:to-blue-600 group-hover:text-white transition-all duration-300">
+                <!-- Service 1 -->
+                <div class="reveal bg-white rounded-3xl p-8 hover:-translate-y-2 transition-transform duration-300 border border-slate-100 shadow-sm group">
+                    <div class="w-16 h-16 bg-gradient-to-br from-brand-50 to-white rounded-2xl shadow-sm border border-brand-100 flex items-center justify-center text-brand-600 text-3xl mb-6 group-hover:bg-gradient-to-br group-hover:from-brand-600 group-hover:to-brand-500 group-hover:text-white transition-all duration-300">
                         <i class="fa-solid fa-teeth"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-secondary mb-3">Teeth Cleaning</h3>
-                    <p class="text-gray-600 mb-6 leading-relaxed font-medium">Professional scaling and polishing to remove plaque, tartar, and stains for a healthy smile.</p>
-                    <a href="#appointment" class="text-blue-600 font-bold flex items-center gap-2 hover:gap-3 transition-all">
-                        Know More <i class="fa-solid fa-arrow-right text-sm"></i>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Professional Cleaning</h3>
+                    <p class="text-slate-600 mb-6 leading-relaxed">Remove stubborn plaque, tartar, and coffee stains to restore your teeth's natural health and shine.</p>
+                    <a href="#appointment" class="text-brand-600 font-bold flex items-center gap-2 hover:gap-3 transition-all">
+                        Book Now <i class="fa-solid fa-arrow-right text-sm"></i>
                     </a>
                 </div>
 
-                <div class="glass-card rounded-3xl p-8 hover:-translate-y-2 transition duration-300 group">
-                    <div class="w-16 h-16 bg-gradient-to-br from-white to-blue-50 rounded-2xl shadow-sm border border-white flex items-center justify-center text-blue-500 text-3xl mb-6 group-hover:bg-gradient-to-br group-hover:from-cyan-500 group-hover:to-blue-600 group-hover:text-white transition-all duration-300">
+                <!-- Service 2 -->
+                <div class="reveal bg-white rounded-3xl p-8 hover:-translate-y-2 transition-transform duration-300 border border-slate-100 shadow-sm group" style="transition-delay: 100ms;">
+                    <div class="w-16 h-16 bg-gradient-to-br from-brand-50 to-white rounded-2xl shadow-sm border border-brand-100 flex items-center justify-center text-brand-600 text-3xl mb-6 group-hover:bg-gradient-to-br group-hover:from-brand-600 group-hover:to-brand-500 group-hover:text-white transition-all duration-300">
                         <i class="fa-solid fa-tooth"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-secondary mb-3">Root Canal</h3>
-                    <p class="text-gray-600 mb-6 leading-relaxed font-medium">Painless RCT procedures using modern rotary endodontics to save your severely damaged teeth.</p>
-                    <a href="#appointment" class="text-blue-600 font-bold flex items-center gap-2 hover:gap-3 transition-all">
-                        Know More <i class="fa-solid fa-arrow-right text-sm"></i>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Painless Root Canal</h3>
+                    <p class="text-slate-600 mb-6 leading-relaxed">Save your natural tooth with our single-sitting, microscopic root canal treatments. Zero pain guaranteed.</p>
+                    <a href="#appointment" class="text-brand-600 font-bold flex items-center gap-2 hover:gap-3 transition-all">
+                        Book Now <i class="fa-solid fa-arrow-right text-sm"></i>
                     </a>
                 </div>
 
-                <div class="glass-card rounded-3xl p-8 hover:-translate-y-2 transition duration-300 group">
-                    <div class="w-16 h-16 bg-gradient-to-br from-white to-blue-50 rounded-2xl shadow-sm border border-white flex items-center justify-center text-blue-500 text-3xl mb-6 group-hover:bg-gradient-to-br group-hover:from-cyan-500 group-hover:to-blue-600 group-hover:text-white transition-all duration-300">
+                <!-- Service 3 -->
+                <div class="reveal bg-white rounded-3xl p-8 hover:-translate-y-2 transition-transform duration-300 border border-slate-100 shadow-sm group" style="transition-delay: 200ms;">
+                    <div class="w-16 h-16 bg-gradient-to-br from-brand-50 to-white rounded-2xl shadow-sm border border-brand-100 flex items-center justify-center text-brand-600 text-3xl mb-6 group-hover:bg-gradient-to-br group-hover:from-brand-600 group-hover:to-brand-500 group-hover:text-white transition-all duration-300">
                         <i class="fa-solid fa-face-grin-beam"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-secondary mb-3">Braces & Aligners</h3>
-                    <p class="text-gray-600 mb-6 leading-relaxed font-medium">Correct misaligned teeth with traditional metal/ceramic braces or invisible clear aligners.</p>
-                    <a href="#appointment" class="text-blue-600 font-bold flex items-center gap-2 hover:gap-3 transition-all">
-                        Know More <i class="fa-solid fa-arrow-right text-sm"></i>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Invisible Aligners</h3>
+                    <p class="text-slate-600 mb-6 leading-relaxed">Straighten your teeth discreetly with custom-made clear aligners. No more messy metal braces.</p>
+                    <a href="#appointment" class="text-brand-600 font-bold flex items-center gap-2 hover:gap-3 transition-all">
+                        Book Now <i class="fa-solid fa-arrow-right text-sm"></i>
                     </a>
                 </div>
 
-                <div class="glass-card rounded-3xl p-8 hover:-translate-y-2 transition duration-300 group">
-                    <div class="w-16 h-16 bg-gradient-to-br from-white to-blue-50 rounded-2xl shadow-sm border border-white flex items-center justify-center text-blue-500 text-3xl mb-6 group-hover:bg-gradient-to-br group-hover:from-cyan-500 group-hover:to-blue-600 group-hover:text-white transition-all duration-300">
+                <!-- Service 4 -->
+                <div class="reveal bg-white rounded-3xl p-8 hover:-translate-y-2 transition-transform duration-300 border border-slate-100 shadow-sm group">
+                    <div class="w-16 h-16 bg-gradient-to-br from-brand-50 to-white rounded-2xl shadow-sm border border-brand-100 flex items-center justify-center text-brand-600 text-3xl mb-6 group-hover:bg-gradient-to-br group-hover:from-brand-600 group-hover:to-brand-500 group-hover:text-white transition-all duration-300">
                         <i class="fa-solid fa-wand-magic-sparkles"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-secondary mb-3">Teeth Whitening</h3>
-                    <p class="text-gray-600 mb-6 leading-relaxed font-medium">Advanced laser teeth whitening to instantly brighten your smile up to 5 shades in one visit.</p>
-                    <a href="#appointment" class="text-blue-600 font-bold flex items-center gap-2 hover:gap-3 transition-all">
-                        Know More <i class="fa-solid fa-arrow-right text-sm"></i>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Laser Teeth Whitening</h3>
+                    <p class="text-slate-600 mb-6 leading-relaxed">Get a red-carpet-ready smile in just 45 minutes. Lighten your teeth up to 5 shades safely.</p>
+                    <a href="#appointment" class="text-brand-600 font-bold flex items-center gap-2 hover:gap-3 transition-all">
+                        Book Now <i class="fa-solid fa-arrow-right text-sm"></i>
                     </a>
                 </div>
 
-                <div class="glass-card rounded-3xl p-8 hover:-translate-y-2 transition duration-300 group">
-                    <div class="w-16 h-16 bg-gradient-to-br from-white to-blue-50 rounded-2xl shadow-sm border border-white flex items-center justify-center text-blue-500 text-3xl mb-6 group-hover:bg-gradient-to-br group-hover:from-cyan-500 group-hover:to-blue-600 group-hover:text-white transition-all duration-300">
+                <!-- Service 5 -->
+                <div class="reveal bg-white rounded-3xl p-8 hover:-translate-y-2 transition-transform duration-300 border border-slate-100 shadow-sm group" style="transition-delay: 100ms;">
+                    <div class="w-16 h-16 bg-gradient-to-br from-brand-50 to-white rounded-2xl shadow-sm border border-brand-100 flex items-center justify-center text-brand-600 text-3xl mb-6 group-hover:bg-gradient-to-br group-hover:from-brand-600 group-hover:to-brand-500 group-hover:text-white transition-all duration-300">
                         <i class="fa-solid fa-screwdriver"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-secondary mb-3">Dental Implants</h3>
-                    <p class="text-gray-600 mb-6 leading-relaxed font-medium">Permanent replacement for missing teeth looking and functioning exactly like natural teeth.</p>
-                    <a href="#appointment" class="text-blue-600 font-bold flex items-center gap-2 hover:gap-3 transition-all">
-                        Know More <i class="fa-solid fa-arrow-right text-sm"></i>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Dental Implants</h3>
+                    <p class="text-slate-600 mb-6 leading-relaxed">Permanent, natural-looking replacements for missing teeth that restore your ability to eat and speak.</p>
+                    <a href="#appointment" class="text-brand-600 font-bold flex items-center gap-2 hover:gap-3 transition-all">
+                        Book Now <i class="fa-solid fa-arrow-right text-sm"></i>
                     </a>
                 </div>
 
-                <div class="bg-gradient-to-br from-cyan-500 via-blue-500 to-blue-700 rounded-3xl p-8 flex flex-col items-center justify-center text-center shadow-xl shadow-blue-500/20 text-white group cursor-pointer border border-white/20 hover:scale-[1.02] transition-transform duration-300" onclick="document.getElementById('appointment').scrollIntoView();">
-                    <div class="w-20 h-20 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center text-4xl mb-4 border border-white/30 group-hover:rotate-12 transition duration-300 shadow-inner transform-gpu">
+                <!-- Service CTA -->
+                <div class="reveal bg-gradient-to-br from-brand-600 to-brand-800 rounded-3xl p-8 flex flex-col items-center justify-center text-center shadow-xl text-white group cursor-pointer hover:shadow-2xl transition-all duration-300" onclick="document.getElementById('appointment').scrollIntoView();" style="transition-delay: 200ms;">
+                    <div class="w-20 h-20 bg-white/20 backdrop-blur rounded-full flex items-center justify-center text-4xl mb-4 group-hover:scale-110 transition duration-300 border border-white/30 text-white">
                         <i class="fa-regular fa-calendar-check"></i>
                     </div>
-                    <h3 class="text-2xl font-bold mb-2 drop-shadow-md">Need a checkup?</h3>
-                    <p class="text-blue-100 mb-6 font-medium">Let's discuss your custom treatment plan.</p>
-                    <span class="bg-white text-blue-600 px-8 py-3 rounded-full font-bold shadow-lg hover:shadow-xl transition">Book Now</span>
+                    <h3 class="text-2xl font-bold mb-2 text-white">Unsure what you need?</h3>
+                    <p class="text-white mb-6">Book a free consultation. We'll map out a custom plan for you.</p>
+                    <span class="bg-white/20 border border-white/50 text-white px-8 py-3 rounded-full font-bold shadow-lg hover:bg-white hover:text-brand-800 transition-all">Schedule Now</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="bg-gradient-to-r from-red-600 via-rose-500 to-red-600 py-12 relative overflow-hidden shadow-inner transform-gpu">
-        <div class="absolute top-[-50%] left-[-10%] w-64 h-64 bg-white/20 rounded-full blur-2xl pointer-events-none transform-gpu"></div>
-        <div class="absolute bottom-[-50%] right-[-10%] w-64 h-64 bg-white/20 rounded-full blur-2xl pointer-events-none transform-gpu"></div>
-        
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col md:flex-row items-center justify-between text-center md:text-left gap-6">
-            <div>
-                <h2 class="text-2xl md:text-3xl font-bold text-white mb-2 flex items-center justify-center md:justify-start gap-3 drop-shadow-md">
-                    <i class="fa-solid fa-triangle-exclamation animate-pulse text-yellow-300"></i> Severe Tooth Pain?
-                </h2>
-                <p class="text-red-50 text-lg font-medium">Get immediate help. We accommodate dental emergencies.</p>
-            </div>
-            <a href="tel:+919876543210" class="inline-flex items-center gap-3 bg-white/90 backdrop-blur-md border border-white text-red-600 font-bold px-8 py-4 rounded-full shadow-2xl hover:bg-white transition transform hover:scale-105 text-lg transform-gpu">
-                <div class="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center">
-                    <i class="fa-solid fa-phone"></i>
+    <!-- Interactive Before/After Section -->
+    <section id="results" class="py-24 bg-gradient-to-br from-slate-900 via-brand-900 to-slate-900 text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-cyan-300 font-bold tracking-wider uppercase text-sm">Real Results</span>
+                    <h2 class="font-serif text-3xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-brand-200 mt-3 mb-6">Transforming Lives,<br>One Smile at a Time.</h2>
+                    <p class="text-slate-300 text-lg mb-8 leading-relaxed">Don't just take our word for it. See the actual results of our restorative and cosmetic procedures. Slide to compare the before and after.</p>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3 text-slate-200">
+                            <i class="fa-solid fa-circle-check text-brand-400"></i> Full Mouth Rehabilitations
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-200">
+                            <i class="fa-solid fa-circle-check text-brand-400"></i> Smile Designing & Veneers
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-200">
+                            <i class="fa-solid fa-circle-check text-brand-400"></i> Alignment & Whitening
+                        </li>
+                    </ul>
                 </div>
-                Call Emergency Line
-            </a>
+
+                <!-- Custom Slider -->
+                <div class="reveal relative">
+                    <div class="slider-container shadow-2xl border-4 border-slate-800">
+                        <!-- After Image (Background) -->
+                        <img src="https://images.unsplash.com/photo-1590625692049-741490916e75?auto=format&fit=crop&w=800&q=80" alt="After Smile" class="slider-img">
+                        
+                        <!-- Before Image (Foreground, Clipped) -->
+                        <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=800&q=80" alt="Before Smile" class="slider-img slider-img-before" id="beforeImage">
+                        
+                        <!-- Slider Input -->
+                        <input type="range" min="0" max="100" value="50" class="slider-input" id="sliderInput" oninput="updateSlider(this.value)">
+                        
+                        <!-- Visual Line & Button -->
+                        <div class="slider-line" id="sliderLine"></div>
+                        <div class="slider-button" id="sliderButton">
+                            <i class="fa-solid fa-arrows-left-right"></i>
+                        </div>
+
+                        <!-- Labels -->
+                        <div class="absolute top-4 left-4 bg-black/60 text-white text-xs px-3 py-1.5 rounded-full font-semibold backdrop-blur-sm z-10 pointer-events-none">Before</div>
+                        <div class="absolute top-4 right-4 bg-gradient-to-r from-brand-600 to-brand-500 text-white text-xs px-3 py-1.5 rounded-full font-semibold z-10 pointer-events-none shadow-md">After</div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
-    <section id="about" class="py-20 relative z-10">
+    <!-- About Doctor Section -->
+    <section id="about" class="py-24 bg-gradient-to-b from-white to-slate-50 relative z-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="glass-card rounded-[2.5rem] overflow-hidden">
+            <div class="bg-white rounded-[2.5rem] overflow-hidden border border-brand-100 shadow-lg shadow-brand-100/50 reveal">
                 <div class="grid grid-cols-1 md:grid-cols-2">
-                    <div class="h-80 md:h-auto relative">
-                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Dr. Sharma" class="w-full h-full object-cover">
-                        <div class="absolute bottom-6 left-6 right-6 bg-white/30 backdrop-blur-md border border-white/40 p-4 rounded-2xl text-white shadow-lg hidden md:block transform-gpu">
-                            <p class="font-bold text-lg drop-shadow-md">"My mission is to create confident smiles, pain-free."</p>
-                        </div>
+                    <div class="h-96 md:h-auto relative">
+                        <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Dr. Sharma" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-r from-transparent to-white/20"></div>
                     </div>
-                    <div class="p-8 md:p-12 lg:p-16 flex flex-col justify-center">
-                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 to-blue-600 font-bold tracking-wider uppercase text-sm mb-2">Meet Your Dentist</span>
-                        <h2 class="text-3xl md:text-4xl font-bold text-secondary mb-2">Dr. Amit Sharma</h2>
-                        <p class="text-blue-600 font-semibold mb-6">BDS, MDS (Endodontics) | 12+ Years Experience</p>
+                    <div class="p-8 md:p-12 lg:p-16 flex flex-col justify-center bg-gradient-to-br from-white to-brand-50">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-cyan-500 font-bold tracking-wider uppercase text-sm mb-2">Chief Dental Surgeon</span>
+                        <h2 class="font-serif text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-slate-900 to-brand-800 mb-2">Dr. Amit Sharma</h2>
+                        <p class="text-brand-600 font-semibold mb-6">BDS, MDS (Endodontics) | 15+ Years Experience</p>
                         
-                        <div class="space-y-4 text-gray-700 mb-8 leading-relaxed font-medium">
-                            <p>Dr. Sharma is a highly skilled endodontist dedicated to providing pain-free root canals and comprehensive dental care. He believes in a patient-first approach, ensuring you are comfortable and informed every step of the way.</p>
-                            <p>With a passion for aesthetic dentistry and full-mouth rehabilitation, he has successfully transformed over 5,000 smiles.</p>
+                        <div class="space-y-4 text-slate-600 mb-8 leading-relaxed">
+                            <p>Dr. Sharma is a highly sought-after endodontist and cosmetic dentist. His philosophy is simple: dentistry should never be a scary or painful experience.</p>
+                            <p>Having successfully treated over 5,000 patients, he combines advanced modern technology with a gentle, patient-first approach to deliver flawless results.</p>
                         </div>
                         
-                        <div class="flex items-center gap-4 bg-white/50 p-4 rounded-2xl border border-white/60 shadow-sm backdrop-blur-sm transform-gpu">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/ISO_9001.svg/1200px-ISO_9001.svg.png" alt="Certified" class="h-10 opacity-70">
-                            <div class="h-10 w-px bg-gray-300"></div>
-                            <span class="text-sm font-bold text-secondary">Member of Indian Dental Association</span>
+                        <div class="flex flex-wrap gap-4">
+                            <div class="flex items-center gap-3 bg-white px-4 py-2 rounded-xl border border-brand-100 shadow-sm">
+                                <i class="fa-solid fa-award text-brand-500 text-xl"></i>
+                                <span class="text-sm font-bold text-slate-800">IDA Certified</span>
+                            </div>
+                            <div class="flex items-center gap-3 bg-white px-4 py-2 rounded-xl border border-brand-100 shadow-sm">
+                                <i class="fa-solid fa-certificate text-brand-500 text-xl"></i>
+                                <span class="text-sm font-bold text-slate-800">Invisalign Provider</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -312,141 +449,60 @@
         </div>
     </section>
 
-    <section id="achievements" class="py-16 relative z-10">
+    <!-- Social Proof / Reviews -->
+    <section id="reviews" class="py-24 bg-gradient-to-br from-brand-50 via-white to-brand-50 relative z-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-12">
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 to-blue-600 font-bold tracking-wider uppercase text-sm">Excellence in Dentistry</span>
-                <h2 class="text-3xl md:text-4xl font-bold text-secondary mt-2">Certifications & Awards</h2>
-                <div class="w-20 h-1.5 bg-gradient-to-r from-cyan-400 to-blue-500 mx-auto mt-4 rounded-full"></div>
-            </div>
-            
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-                <div class="glass-card p-5 rounded-3xl flex flex-col items-center text-center group">
-                    <div class="h-40 w-full mb-4 overflow-hidden rounded-2xl bg-white/80 flex items-center justify-center p-3 border border-white shadow-inner">
-                        <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=400&q=80" alt="Invisalign Certified" class="max-h-full max-w-full object-contain group-hover:scale-110 transition duration-500">
-                    </div>
-                    <h4 class="font-bold text-secondary text-sm">Invisalign Certified</h4>
-                    <p class="text-xs text-blue-600 font-medium mt-1">Awarded 2023</p>
-                </div>
-                <div class="glass-card p-5 rounded-3xl flex flex-col items-center text-center group">
-                    <div class="h-40 w-full mb-4 overflow-hidden rounded-2xl bg-white/80 flex items-center justify-center p-3 border border-white shadow-inner">
-                        <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=400&q=80" alt="Best Endodontist" class="max-h-full max-w-full object-contain group-hover:scale-110 transition duration-500">
-                    </div>
-                    <h4 class="font-bold text-secondary text-sm">Best Endodontist</h4>
-                    <p class="text-xs text-blue-600 font-medium mt-1">IDA</p>
-                </div>
-                <div class="glass-card p-5 rounded-3xl flex flex-col items-center text-center group">
-                    <div class="h-40 w-full mb-4 overflow-hidden rounded-2xl bg-white/80 flex items-center justify-center p-3 border border-white shadow-inner">
-                        <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=400&q=80" alt="Advanced Implantology" class="max-h-full max-w-full object-contain group-hover:scale-110 transition duration-500">
-                    </div>
-                    <h4 class="font-bold text-secondary text-sm">Advanced Implantology</h4>
-                    <p class="text-xs text-blue-600 font-medium mt-1">Global Dental Council</p>
-                </div>
-                <div class="glass-card p-5 rounded-3xl flex flex-col items-center text-center group">
-                    <div class="h-40 w-full mb-4 overflow-hidden rounded-2xl bg-white/80 flex items-center justify-center p-3 border border-white shadow-inner">
-                        <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=400&q=80" alt="Master's Degree" class="max-h-full max-w-full object-contain group-hover:scale-110 transition duration-500">
-                    </div>
-                    <h4 class="font-bold text-secondary text-sm">Master's in Surgery</h4>
-                    <p class="text-xs text-blue-600 font-medium mt-1">Excellence in Endodontics</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="py-20 relative z-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-12">
-                <h2 class="text-3xl md:text-4xl font-bold text-secondary">Smile Transformations</h2>
-                <p class="text-gray-600 font-medium mt-4 max-w-2xl mx-auto">Real results from our actual patients.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div class="relative rounded-3xl overflow-hidden shadow-xl border border-white/50 group transform-gpu">
-                    <div class="flex">
-                        <div class="w-1/2 relative border-r-2 border-white/50">
-                            <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=400&q=80" alt="Before" class="w-full h-72 object-cover filter brightness-90">
-                            <div class="absolute top-4 left-4 bg-black/40 backdrop-blur-md border border-white/20 text-white text-xs px-3 py-1.5 rounded-full font-semibold transform-gpu">Before</div>
-                        </div>
-                        <div class="w-1/2 relative">
-                            <img src="https://images.unsplash.com/photo-1590625692049-741490916e75?auto=format&fit=crop&w=400&q=80" alt="After" class="w-full h-72 object-cover">
-                            <div class="absolute top-4 right-4 bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-xs px-3 py-1.5 rounded-full font-semibold shadow-md border border-white/20">After</div>
-                        </div>
-                    </div>
-                    <div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-secondary/90 via-secondary/60 to-transparent p-6 transform translate-y-full group-hover:translate-y-0 transition duration-300">
-                        <p class="text-white font-bold text-lg drop-shadow-md">Teeth Whitening & Alignment</p>
-                    </div>
-                </div>
-                <div class="relative rounded-3xl overflow-hidden shadow-xl border border-white/50 group transform-gpu">
-                    <div class="flex">
-                        <div class="w-1/2 relative border-r-2 border-white/50">
-                            <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=400&q=80" alt="Before" class="w-full h-72 object-cover filter brightness-90">
-                            <div class="absolute top-4 left-4 bg-black/40 backdrop-blur-md border border-white/20 text-white text-xs px-3 py-1.5 rounded-full font-semibold transform-gpu">Before</div>
-                        </div>
-                        <div class="w-1/2 relative">
-                            <img src="https://images.unsplash.com/photo-1606265814125-9d324ff8651a?auto=format&fit=crop&w=400&q=80" alt="After" class="w-full h-72 object-cover">
-                            <div class="absolute top-4 right-4 bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-xs px-3 py-1.5 rounded-full font-semibold shadow-md border border-white/20">After</div>
-                        </div>
-                    </div>
-                    <div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-secondary/90 via-secondary/60 to-transparent p-6 transform translate-y-full group-hover:translate-y-0 transition duration-300">
-                        <p class="text-white font-bold text-lg drop-shadow-md">Dental Implants</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="reviews" class="py-20 relative z-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold text-secondary">What Our Patients Say</h2>
-                <div class="flex justify-center items-center gap-2 mt-4 glass-card inline-flex px-6 py-2 rounded-full mx-auto">
-                    <div class="flex text-yellow-400 text-lg drop-shadow-sm">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-serif text-3xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-slate-900 to-brand-800">Loved by Our Patients</h2>
+                <div class="flex justify-center items-center gap-2 mt-6 bg-white inline-flex px-6 py-3 rounded-full border border-brand-100 shadow-sm">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google" class="w-5 h-5">
+                    <div class="flex text-yellow-400 text-sm">
                         <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                     </div>
-                    <span class="text-secondary font-bold text-sm">4.9/5 from 500+ Google Reviews</span>
+                    <span class="text-slate-900 font-bold text-sm ml-1">4.9/5 Rating</span>
                 </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="glass-card p-8 rounded-3xl relative">
-                    <i class="fa-solid fa-quote-right absolute top-6 right-8 text-5xl text-blue-500/10"></i>
-                    <div class="flex text-yellow-400 text-sm mb-4 drop-shadow-sm">
+                <!-- Review 1 -->
+                <div class="reveal bg-white p-8 rounded-3xl relative shadow-sm border border-brand-100">
+                    <div class="flex text-yellow-400 text-sm mb-4">
                         <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                     </div>
-                    <p class="text-gray-700 mb-6 relative z-10 font-medium italic">"Absolutely painless root canal! I was terrified of visiting a dentist, but Dr. Sharma made me feel so comfortable. The clinic is extremely clean and hygienic."</p>
-                    <div class="flex items-center gap-4 pt-4 border-t border-white/50">
-                        <div class="w-12 h-12 bg-gradient-to-br from-cyan-400 to-blue-500 rounded-full flex items-center justify-center text-white font-bold text-xl shadow-md border border-white/40">R</div>
+                    <p class="text-slate-600 mb-6 font-medium italic">"Absolutely painless root canal! I was terrified of visiting a dentist, but Dr. Sharma made me feel so comfortable. The clinic is extremely clean and high-tech."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-blue-100 to-brand-200 rounded-full flex items-center justify-center text-brand-700 font-bold text-xl border border-white">R</div>
                         <div>
-                            <h4 class="font-bold text-secondary">Rahul Verma</h4>
-                            <p class="text-xs text-blue-600 font-semibold">Root Canal Patient</p>
+                            <h4 class="font-bold text-slate-900">Rahul Verma</h4>
+                            <p class="text-xs text-brand-600 font-medium">Treated for Root Canal</p>
                         </div>
                     </div>
                 </div>
-                <div class="glass-card p-8 rounded-3xl relative">
-                    <i class="fa-solid fa-quote-right absolute top-6 right-8 text-5xl text-blue-500/10"></i>
-                    <div class="flex text-yellow-400 text-sm mb-4 drop-shadow-sm">
+                <!-- Review 2 -->
+                <div class="reveal bg-white p-8 rounded-3xl relative shadow-sm border border-brand-100" style="transition-delay: 100ms;">
+                    <div class="flex text-yellow-400 text-sm mb-4">
                         <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                     </div>
-                    <p class="text-gray-700 mb-6 relative z-10 font-medium italic">"Got my teeth whitening done for my wedding. The results were immediate and amazing. The staff is very polite and professional. Highly recommended!"</p>
-                    <div class="flex items-center gap-4 pt-4 border-t border-white/50">
-                        <div class="w-12 h-12 bg-gradient-to-br from-pink-400 to-rose-500 rounded-full flex items-center justify-center text-white font-bold text-xl shadow-md border border-white/40">S</div>
+                    <p class="text-slate-600 mb-6 font-medium italic">"Got my teeth whitening done for my wedding. The results were immediate and amazing. The staff is very polite and professional. Highly recommended!"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-pink-100 to-rose-200 rounded-full flex items-center justify-center text-pink-700 font-bold text-xl border border-white">S</div>
                         <div>
-                            <h4 class="font-bold text-secondary">Sneha Patel</h4>
-                            <p class="text-xs text-pink-600 font-semibold">Teeth Whitening</p>
+                            <h4 class="font-bold text-slate-900">Sneha Patel</h4>
+                            <p class="text-xs text-brand-600 font-medium">Treated for Whitening</p>
                         </div>
                     </div>
                 </div>
-                <div class="glass-card p-8 rounded-3xl relative">
-                    <i class="fa-solid fa-quote-right absolute top-6 right-8 text-5xl text-blue-500/10"></i>
-                    <div class="flex text-yellow-400 text-sm mb-4 drop-shadow-sm">
-                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                <!-- Review 3 -->
+                <div class="reveal bg-white p-8 rounded-3xl relative shadow-sm border border-brand-100" style="transition-delay: 200ms;">
+                    <div class="flex text-yellow-400 text-sm mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                     </div>
-                    <p class="text-gray-700 mb-6 relative z-10 font-medium italic">"The best dental clinic in the city. Transparent pricing, no hidden charges, and very modern equipment. They explained my implant procedure perfectly."</p>
-                    <div class="flex items-center gap-4 pt-4 border-t border-white/50">
-                        <div class="w-12 h-12 bg-gradient-to-br from-emerald-400 to-teal-500 rounded-full flex items-center justify-center text-white font-bold text-xl shadow-md border border-white/40">A</div>
+                    <p class="text-slate-600 mb-6 font-medium italic">"The best dental clinic in the city. Transparent pricing, no hidden charges, and very modern equipment. They explained my implant procedure perfectly."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-emerald-100 to-teal-200 rounded-full flex items-center justify-center text-emerald-700 font-bold text-xl border border-white">A</div>
                         <div>
-                            <h4 class="font-bold text-secondary">Amitabh M.</h4>
-                            <p class="text-xs text-emerald-600 font-semibold">Dental Implants</p>
+                            <h4 class="font-bold text-slate-900">Amitabh M.</h4>
+                            <p class="text-xs text-brand-600 font-medium">Treated for Implants</p>
                         </div>
                     </div>
                 </div>
@@ -454,185 +510,233 @@
         </div>
     </section>
 
-    <section id="appointment" class="py-24 relative overflow-hidden bg-gradient-to-br from-blue-900 via-blue-700 to-cyan-600">
-        <div class="absolute top-0 left-[-10%] w-96 h-96 bg-cyan-400/50 rounded-full blur-3xl pointer-events-none transform-gpu z-0"></div>
-        <div class="absolute bottom-[-10%] right-[-10%] w-96 h-96 bg-blue-300/50 rounded-full blur-3xl pointer-events-none transform-gpu z-0"></div>
-        
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="bg-white/10 backdrop-blur-2xl border border-white/30 rounded-[2.5rem] shadow-[0_30px_60px_rgba(0,0,0,0.3)] overflow-hidden p-8 md:p-14 transform-gpu">
-                <div class="text-center mb-10">
-                    <h2 class="text-3xl md:text-5xl font-bold text-white mb-4 drop-shadow-md">Book Your Appointment</h2>
-                    <p class="text-blue-100 text-lg font-medium">Fill out the form below and our team will get back to you instantly via WhatsApp.</p>
-                </div>
+    <!-- FAQ Section -->
+    <section id="faq" class="py-24 bg-gradient-to-b from-brand-50 to-white relative z-10">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-slate-900 to-brand-800">Frequently Asked Questions</h2>
+                <p class="text-slate-600 mt-4">Everything you need to know before your visit.</p>
+            </div>
 
-                <form id="mainForm" onsubmit="handleWhatsAppBooking(event, 'mainForm')" class="space-y-6 relative z-20">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div>
-                            <label class="block text-sm font-semibold text-blue-100 mb-2">Full Name *</label>
-                            <input type="text" id="main-name" required placeholder="John Doe" class="w-full px-5 py-3.5 rounded-2xl border border-white/20 bg-white/20 backdrop-blur-md focus:bg-white focus:text-gray-900 text-white placeholder-blue-200 outline-none focus:ring-4 focus:ring-cyan-400/50 transition-all shadow-inner transform-gpu">
-                        </div>
-                        <div>
-                            <label class="block text-sm font-semibold text-blue-100 mb-2">Phone Number *</label>
-                            <input type="tel" id="main-phone" required placeholder="+91 98765 43210" class="w-full px-5 py-3.5 rounded-2xl border border-white/20 bg-white/20 backdrop-blur-md focus:bg-white focus:text-gray-900 text-white placeholder-blue-200 outline-none focus:ring-4 focus:ring-cyan-400/50 transition-all shadow-inner transform-gpu">
-                        </div>
-                        <div>
-                            <label class="block text-sm font-semibold text-blue-100 mb-2">Interested Treatment</label>
-                            <select id="main-treatment" class="w-full px-5 py-3.5 rounded-2xl border border-white/20 bg-white/20 backdrop-blur-md focus:bg-white focus:text-gray-900 text-white outline-none focus:ring-4 focus:ring-cyan-400/50 transition-all shadow-inner appearance-none cursor-pointer transform-gpu">
-                                <option value="General Checkup" class="text-gray-800">General Checkup</option>
-                                <option value="Teeth Cleaning" class="text-gray-800">Teeth Cleaning</option>
-                                <option value="Root Canal" class="text-gray-800">Root Canal</option>
-                                <option value="Braces / Aligners" class="text-gray-800">Braces / Aligners</option>
-                                <option value="Teeth Whitening" class="text-gray-800">Teeth Whitening</option>
-                                <option value="Dental Implants" class="text-gray-800">Dental Implants</option>
-                                <option value="Tooth Pain / Emergency" class="text-gray-800">Tooth Pain / Emergency</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-sm font-semibold text-blue-100 mb-2">Preferred Date *</label>
-                            <input type="date" id="main-date" required class="w-full px-5 py-3.5 rounded-2xl border border-white/20 bg-white/20 backdrop-blur-md focus:bg-white focus:text-gray-900 text-white outline-none focus:ring-4 focus:ring-cyan-400/50 transition-all shadow-inner transform-gpu">
-                        </div>
-                    </div>
-                    
-                    <button type="submit" class="w-full bg-gradient-to-r from-green-400 to-emerald-500 hover:from-green-500 hover:to-emerald-600 text-white text-xl font-bold py-4 rounded-2xl shadow-lg border border-white/30 transition transform hover:-translate-y-1 flex justify-center items-center gap-3 mt-6">
-                        <i class="fa-brands fa-whatsapp text-2xl drop-shadow-md"></i> Book Appointment via WhatsApp
+            <div class="space-y-4 reveal">
+                <!-- FAQ Item 1 -->
+                <div class="border border-brand-100 rounded-2xl overflow-hidden bg-white shadow-sm">
+                    <button class="faq-btn w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="font-bold text-slate-900 text-lg">Are your treatments really painless?</span>
+                        <i class="fa-solid fa-plus text-brand-500 transition-transform duration-300"></i>
                     </button>
-                    <p class="text-center text-sm text-blue-200 mt-4"><i class="fa-solid fa-lock mr-1"></i> Your information is safe and secure with us.</p>
-                </form>
+                    <div class="faq-content hidden px-6 pb-5 text-slate-600">
+                        Yes! We use advanced computer-controlled local anesthesia delivery systems and premium numbing gels to ensure you don't feel a thing during your procedures.
+                    </div>
+                </div>
+                <!-- FAQ Item 2 -->
+                <div class="border border-brand-100 rounded-2xl overflow-hidden bg-white shadow-sm">
+                    <button class="faq-btn w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="font-bold text-slate-900 text-lg">Do you offer EMI or payment plans?</span>
+                        <i class="fa-solid fa-plus text-brand-500 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-slate-600">
+                        Absolutely. We understand dental work can be an investment. We offer 0% interest EMI options through our financial partners for major treatments like implants and aligners.
+                    </div>
+                </div>
+                <!-- FAQ Item 3 -->
+                <div class="border border-brand-100 rounded-2xl overflow-hidden bg-white shadow-sm">
+                    <button class="faq-btn w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="font-bold text-slate-900 text-lg">How much does a consultation cost?</span>
+                        <i class="fa-solid fa-plus text-brand-500 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-slate-600">
+                        Your first consultation and basic diagnosis at SmileCare is completely free. We believe in transparently diagnosing the issue before discussing costs.
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <section id="contact" class="py-20 relative z-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
-                <div>
-                    <h2 class="text-3xl font-bold text-secondary mb-8">Visit Our Clinic</h2>
+    <!-- Appointment & Contact Section Combined for better flow -->
+    <section id="appointment" class="py-24 relative bg-gradient-to-br from-slate-900 via-brand-900 to-slate-900">
+        <!-- Decorative abstract shape -->
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden z-0 pointer-events-none opacity-20">
+            <div class="absolute -top-[20%] -left-[10%] w-[50%] h-[50%] rounded-full bg-gradient-to-r from-brand-400 to-cyan-300 blur-[100px]"></div>
+            <div class="absolute -bottom-[20%] -right-[10%] w-[50%] h-[50%] rounded-full bg-gradient-to-r from-brand-600 to-blue-800 blur-[100px]"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="bg-white rounded-[2.5rem] shadow-2xl overflow-hidden reveal border border-brand-100/50">
+                <div class="grid grid-cols-1 lg:grid-cols-5">
                     
-                    <div class="space-y-6">
-                        <div class="glass-card p-5 rounded-2xl flex items-start gap-5 transition hover:bg-white/80">
-                            <div class="w-14 h-14 bg-gradient-to-br from-cyan-400 to-blue-500 text-white rounded-2xl flex items-center justify-center flex-shrink-0 text-2xl shadow-md">
-                                <i class="fa-solid fa-location-dot"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-secondary text-lg">Clinic Address</h4>
-                                <p class="text-gray-600 mt-1 font-medium">101, Wellness Center Building,<br>MG Road, Andheri West,<br>Mumbai, Maharashtra 400053</p>
-                            </div>
-                        </div>
-                        
-                        <div class="glass-card p-5 rounded-2xl flex items-start gap-5 transition hover:bg-white/80">
-                            <div class="w-14 h-14 bg-gradient-to-br from-cyan-400 to-blue-500 text-white rounded-2xl flex items-center justify-center flex-shrink-0 text-2xl shadow-md">
-                                <i class="fa-solid fa-phone"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-secondary text-lg">Phone Number</h4>
-                                <a href="tel:+919876543210" class="text-gray-600 mt-1 hover:text-blue-600 font-bold transition block">+91 98765 43210</a>
-                                <a href="tel:+912212345678" class="text-gray-600 hover:text-blue-600 font-bold transition block">022 1234 5678</a>
-                            </div>
+                    <!-- Form Side -->
+                    <div class="p-8 md:p-12 lg:col-span-3">
+                        <div class="mb-8">
+                            <h2 class="font-serif text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-slate-900 to-brand-800 mb-2">Book Your Appointment</h2>
+                            <p class="text-slate-500">Fill the form and we will confirm your slot via WhatsApp instantly.</p>
                         </div>
 
-                        <div class="glass-card p-5 rounded-2xl flex items-start gap-5 transition hover:bg-white/80">
-                            <div class="w-14 h-14 bg-gradient-to-br from-cyan-400 to-blue-500 text-white rounded-2xl flex items-center justify-center flex-shrink-0 text-2xl shadow-md">
-                                <i class="fa-solid fa-clock"></i>
+                        <form id="mainForm" onsubmit="handleWhatsAppBooking(event)" class="space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-semibold text-slate-700 mb-2">Full Name *</label>
+                                    <input type="text" id="main-name" required placeholder="John Doe" class="w-full px-5 py-3.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-brand-500 outline-none transition-colors focus:ring-2 focus:ring-brand-100">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-slate-700 mb-2">Phone Number *</label>
+                                    <input type="tel" id="main-phone" required placeholder="+91 98765 43210" class="w-full px-5 py-3.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-brand-500 outline-none transition-colors focus:ring-2 focus:ring-brand-100">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-slate-700 mb-2">Treatment</label>
+                                    <select id="main-treatment" class="w-full px-5 py-3.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-brand-500 outline-none transition-colors cursor-pointer focus:ring-2 focus:ring-brand-100">
+                                        <option value="General Checkup">Free General Checkup</option>
+                                        <option value="Teeth Cleaning">Teeth Cleaning</option>
+                                        <option value="Root Canal">Root Canal</option>
+                                        <option value="Braces / Aligners">Braces / Aligners</option>
+                                        <option value="Dental Implants">Dental Implants</option>
+                                        <option value="Tooth Pain">Emergency / Tooth Pain</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-slate-700 mb-2">Preferred Date *</label>
+                                    <input type="date" id="main-date" required class="w-full px-5 py-3.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-brand-500 outline-none transition-colors text-slate-700 focus:ring-2 focus:ring-brand-100">
+                                </div>
                             </div>
-                            <div>
-                                <h4 class="font-bold text-secondary text-lg">Clinic Timings</h4>
-                                <p class="text-gray-600 mt-1 font-medium">Monday - Saturday: 9:00 AM - 8:30 PM</p>
-                                <p class="text-rose-500 font-bold mt-1">Sunday: Emergency Appointments Only</p>
+                            
+                            <button type="submit" class="w-full bg-gradient-to-r from-[#25D366] to-[#1DA851] hover:from-[#128C7E] hover:to-[#128C7E] text-white text-lg font-bold py-4 rounded-xl shadow-lg transition-all flex justify-center items-center gap-3 mt-4">
+                                <i class="fa-brands fa-whatsapp text-2xl"></i> Book via WhatsApp
+                            </button>
+                            <p class="text-center text-xs text-slate-400 mt-4"><i class="fa-solid fa-lock mr-1"></i> Your personal information is kept strictly confidential.</p>
+                        </form>
+                    </div>
+
+                    <!-- Contact Info Side -->
+                    <div class="bg-gradient-to-br from-brand-50 to-white p-8 md:p-12 lg:col-span-2 border-l border-brand-100 flex flex-col justify-center">
+                        <h3 class="font-serif text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-slate-900 to-brand-800 mb-8">Contact Details</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 bg-white text-brand-500 rounded-full flex items-center justify-center flex-shrink-0 text-xl shadow-sm border border-brand-100">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900">Clinic Address</h4>
+                                    <p class="text-slate-600 mt-1 text-sm">101, Wellness Center Building,<br>MG Road, Andheri West,<br>Mumbai, Maharashtra 400053</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 bg-white text-brand-500 rounded-full flex items-center justify-center flex-shrink-0 text-xl shadow-sm border border-brand-100">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900">Call Us directly</h4>
+                                    <a href="tel:+919876543210" class="text-slate-600 mt-1 hover:text-brand-600 font-bold block text-sm">+91 98765 43210</a>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 bg-white text-brand-500 rounded-full flex items-center justify-center flex-shrink-0 text-xl shadow-sm border border-brand-100">
+                                    <i class="fa-solid fa-clock"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900">Clinic Timings</h4>
+                                    <p class="text-slate-600 mt-1 text-sm font-medium">Mon - Sat: 9:00 AM - 8:30 PM</p>
+                                    <p class="text-rose-600 text-sm font-bold mt-1">Sun: Emergencies Only</p>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <div class="h-[450px] rounded-3xl overflow-hidden shadow-xl border border-white/50 bg-white/40 backdrop-blur-md p-2 transform-gpu">
-                    <iframe class="rounded-2xl w-full h-full" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15082.350624773822!2d72.82596895!3d19.13632495!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7b61b42ab11b5%3A0x6b42b6623e1f13b6!2sAndheri%20West%2C%20Mumbai%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1698240000000!5m2!1sen!2sin" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                 </div>
             </div>
         </div>
     </section>
 
-    <footer class="bg-gradient-to-b from-secondary to-slate-900 pt-16 pb-24 md:pb-8 text-white relative border-t border-slate-800">
+    <!-- Map Section (Full Width for better look) -->
+    <section class="h-96 w-full relative z-0">
+        <iframe class="w-full h-full" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15082.350624773822!2d72.82596895!3d19.13632495!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7b61b42ab11b5%3A0x6b42b6623e1f13b6!2sAndheri%20West%2C%20Mumbai%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1698240000000!5m2!1sen!2sin" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 pt-16 pb-24 md:pb-8 text-white relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 border-b border-white/10 pb-12 mb-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 border-b border-slate-800 pb-12 mb-8">
+                <!-- Branding -->
                 <div>
                     <div class="flex items-center gap-2 mb-6">
-                        <i class="fa-solid fa-tooth text-3xl text-cyan-400"></i>
-                        <span class="font-bold text-2xl text-white">Smile<span class="text-cyan-400">Care</span></span>
+                        <div class="w-8 h-8 bg-gradient-to-br from-brand-500 to-brand-600 rounded-lg flex items-center justify-center text-white text-lg">
+                            <i class="fa-solid fa-tooth"></i>
+                        </div>
+                        <span class="font-bold text-2xl text-white">Smile<span class="text-brand-500">Care</span></span>
                     </div>
-                    <p class="text-slate-400 mb-6 text-sm leading-relaxed font-medium">Dedicated to providing comprehensive and painless dental care in a comfortable environment. Your smile is our priority.</p>
+                    <p class="text-slate-400 mb-6 text-sm leading-relaxed">Premium, painless, and transparent dental care in Mumbai. We are dedicated to your perfect smile.</p>
                     <div class="flex space-x-4">
-                        <a href="#" class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 backdrop-blur-md flex items-center justify-center text-slate-300 hover:bg-gradient-to-r hover:from-cyan-500 hover:to-blue-600 hover:text-white transition shadow-sm transform-gpu"><i class="fa-brands fa-facebook-f"></i></a>
-                        <a href="#" class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 backdrop-blur-md flex items-center justify-center text-slate-300 hover:bg-gradient-to-r hover:from-cyan-500 hover:to-blue-600 hover:text-white transition shadow-sm transform-gpu"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="#" class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 backdrop-blur-md flex items-center justify-center text-slate-300 hover:bg-gradient-to-r hover:from-cyan-500 hover:to-blue-600 hover:text-white transition shadow-sm transform-gpu"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-300 hover:bg-gradient-to-r hover:from-brand-600 hover:to-brand-500 hover:text-white transition shadow-sm"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-300 hover:bg-gradient-to-r hover:from-brand-600 hover:to-brand-500 hover:text-white transition shadow-sm"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-300 hover:bg-gradient-to-r hover:from-brand-600 hover:to-brand-500 hover:text-white transition shadow-sm"><i class="fa-brands fa-google"></i></a>
                     </div>
                 </div>
 
+                <!-- Links -->
                 <div>
-                    <h4 class="text-lg font-bold mb-6 text-white drop-shadow-sm">Quick Links</h4>
-                    <ul class="space-y-3 text-sm text-slate-400 font-medium">
-                        <li><a href="#home" class="hover:text-cyan-400 transition">Home</a></li>
-                        <li><a href="#about" class="hover:text-cyan-400 transition">About Dr. Sharma</a></li>
-                        <li><a href="#services" class="hover:text-cyan-400 transition">Dental Services</a></li>
-                        <li><a href="#reviews" class="hover:text-cyan-400 transition">Patient Reviews</a></li>
-                        <li><a href="#contact" class="hover:text-cyan-400 transition">Contact Us</a></li>
+                    <h4 class="text-lg font-bold mb-6 text-white">Quick Links</h4>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li><a href="#" class="hover:text-brand-400 transition">Home</a></li>
+                        <li><a href="#about" class="hover:text-brand-400 transition">Our Doctor</a></li>
+                        <li><a href="#services" class="hover:text-brand-400 transition">Treatments</a></li>
+                        <li><a href="#results" class="hover:text-brand-400 transition">Smile Gallery</a></li>
+                        <li><a href="#faq" class="hover:text-brand-400 transition">FAQs</a></li>
                     </ul>
                 </div>
 
+                <!-- Services -->
                 <div>
-                    <h4 class="text-lg font-bold mb-6 text-white drop-shadow-sm">Treatments</h4>
-                    <ul class="space-y-3 text-sm text-slate-400 font-medium">
-                        <li><a href="#" class="hover:text-cyan-400 transition">Root Canal Treatment</a></li>
-                        <li><a href="#" class="hover:text-cyan-400 transition">Dental Implants</a></li>
-                        <li><a href="#" class="hover:text-cyan-400 transition">Braces & Aligners</a></li>
-                        <li><a href="#" class="hover:text-cyan-400 transition">Teeth Whitening</a></li>
-                        <li><a href="#" class="hover:text-cyan-400 transition">Smile Designing</a></li>
+                    <h4 class="text-lg font-bold mb-6 text-white">Popular Treatments</h4>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li><a href="#appointment" class="hover:text-brand-400 transition">Root Canal Treatment</a></li>
+                        <li><a href="#appointment" class="hover:text-brand-400 transition">Dental Implants</a></li>
+                        <li><a href="#appointment" class="hover:text-brand-400 transition">Invisalign & Braces</a></li>
+                        <li><a href="#appointment" class="hover:text-brand-400 transition">Teeth Whitening</a></li>
                     </ul>
                 </div>
 
+                <!-- Emergency -->
                 <div>
-                    <h4 class="text-lg font-bold mb-6 text-white drop-shadow-sm">Clinic Info</h4>
-                    <ul class="space-y-4 text-sm text-slate-400 font-medium">
-                        <li class="flex items-start gap-3">
-                            <i class="fa-solid fa-location-dot mt-1 text-cyan-400"></i>
-                            <span>MG Road, Andheri West,<br>Mumbai 400053</span>
-                        </li>
-                        <li class="flex items-center gap-3">
-                            <i class="fa-solid fa-phone text-cyan-400"></i>
-                            <span>+91 98765 43210</span>
-                        </li>
-                        <li class="flex items-center gap-3">
-                            <i class="fa-regular fa-envelope text-cyan-400"></i>
-                            <span>hello@smilecare.com</span>
-                        </li>
-                    </ul>
+                    <h4 class="text-lg font-bold mb-6 text-rose-400">Dental Emergency?</h4>
+                    <p class="text-sm text-slate-400 mb-4">We accommodate walk-ins and emergencies during clinic hours. Call us immediately.</p>
+                    <a href="tel:+919876543210" class="inline-flex items-center justify-center px-6 py-3 bg-gradient-to-r from-slate-800 to-slate-700 text-white rounded-xl hover:from-rose-600 hover:to-red-500 transition-all shadow-md w-full font-bold">
+                        <i class="fa-solid fa-phone mr-2"></i> +91 98765 43210
+                    </a>
                 </div>
             </div>
 
-            <div class="text-center text-sm text-slate-500 font-medium">
+            <div class="text-center text-sm text-slate-500">
                 <p>&copy; 2026 SmileCare Dental Clinic. All Rights Reserved.</p>
             </div>
         </div>
     </footer>
 
-    <div class="md:hidden fixed bottom-0 left-0 w-full bg-white/80 backdrop-blur-xl border-t border-white/50 shadow-[0_-8px_30px_-15px_rgba(0,0,0,0.3)] z-50 flex justify-around items-center p-2 pb-safe transform-gpu">
-        <a href="tel:+919876543210" class="flex flex-col items-center justify-center w-1/3 py-2 text-blue-600 hover:bg-white/50 rounded-lg transition">
-            <i class="fa-solid fa-phone text-xl mb-1 drop-shadow-sm"></i>
+    <!-- Mobile Bottom Navigation (Sticky) -->
+    <div class="md:hidden fixed bottom-0 left-0 w-full bg-white border-t border-slate-200 shadow-[0_-8px_30px_-15px_rgba(0,0,0,0.1)] z-50 flex justify-around items-center p-2 pb-safe">
+        <a href="tel:+919876543210" class="flex flex-col items-center justify-center w-1/3 py-2 text-brand-600 hover:bg-slate-50 rounded-lg">
+            <i class="fa-solid fa-phone text-xl mb-1"></i>
             <span class="text-[10px] font-bold uppercase tracking-wider">Call</span>
         </a>
-        <a href="https://wa.me/919876543210" target="_blank" class="flex flex-col items-center justify-center w-1/3 py-2 text-green-500 border-x border-white/40 hover:bg-white/50 rounded-lg transition">
-            <i class="fa-brands fa-whatsapp text-2xl mb-1 drop-shadow-sm"></i>
-            <span class="text-[10px] font-bold uppercase tracking-wider">WhatsApp</span>
+        <a href="#appointment" class="flex flex-col items-center justify-center w-1/3 py-2 text-white bg-gradient-to-r from-brand-600 to-brand-500 rounded-lg shadow-md transform -translate-y-4 border-4 border-slate-50">
+            <i class="fa-solid fa-calendar-check text-xl mb-1"></i>
+            <span class="text-[10px] font-bold uppercase tracking-wider">Book</span>
         </a>
-        <a href="#contact" class="flex flex-col items-center justify-center w-1/3 py-2 text-gray-700 hover:bg-white/50 rounded-lg transition">
-            <i class="fa-solid fa-diamond-turn-right text-xl mb-1 drop-shadow-sm"></i>
-            <span class="text-[10px] font-bold uppercase tracking-wider">Directions</span>
+        <a href="https://wa.me/919876543210" target="_blank" class="flex flex-col items-center justify-center w-1/3 py-2 text-[#25D366] hover:bg-slate-50 rounded-lg">
+            <i class="fa-brands fa-whatsapp text-2xl mb-1"></i>
+            <span class="text-[10px] font-bold uppercase tracking-wider">WhatsApp</span>
         </a>
     </div>
 
-    <a href="https://wa.me/919876543210?text=Hello%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" class="hidden md:flex fixed bottom-8 right-8 w-16 h-16 bg-gradient-to-r from-green-400 to-emerald-500 text-white rounded-full items-center justify-center text-3xl shadow-[0_10px_40px_rgba(16,185,129,0.5)] border border-white/30 hover:scale-110 transition-transform z-50">
+    <!-- Floating WhatsApp Desktop -->
+    <a href="https://wa.me/919876543210?text=Hello%2C%20I%20would%20like%20to%20book%20a%20consultation." target="_blank" class="hidden md:flex fixed bottom-8 right-8 w-14 h-14 bg-gradient-to-br from-[#25D366] to-[#1DA851] text-white rounded-full items-center justify-center text-3xl shadow-[0_10px_40px_rgba(37,211,102,0.4)] hover:scale-110 transition-transform z-50">
         <i class="fa-brands fa-whatsapp"></i>
     </a>
 
+    <!-- Javascript Logic -->
     <script>
+        // 1. Mobile Menu Toggle
         const mobileBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
         
@@ -640,54 +744,134 @@
             mobileMenu.classList.toggle('hidden');
         });
 
+        // Close mobile menu on link click
         document.querySelectorAll('#mobile-menu a').forEach(link => {
             link.addEventListener('click', () => {
                 mobileMenu.classList.add('hidden');
             });
         });
 
-        window.addEventListener('scroll', () => {
-            const header = document.getElementById('header');
-            if (window.scrollY > 20) {
-                header.classList.add('shadow-md', 'py-0', 'bg-white/80');
-                header.classList.remove('bg-white/70');
-            } else {
-                header.classList.remove('shadow-md', 'py-0', 'bg-white/80');
-                header.classList.add('bg-white/70');
-            }
-        });
+        // 2. Scroll Animation (Intersection Observer)
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
 
-        function handleWhatsAppBooking(event, formType) {
+        const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('active');
+                observer.unobserve(entry.target); // Run once
+            });
+        }, revealOptions);
+
+        revealElements.forEach(el => revealOnScroll.observe(el));
+
+        // 3. Before/After Slider Logic
+        function updateSlider(val) {
+            const beforeImage = document.getElementById('beforeImage');
+            const sliderLine = document.getElementById('sliderLine');
+            const sliderButton = document.getElementById('sliderButton');
+            
+            beforeImage.style.clipPath = `inset(0 ${100 - val}% 0 0)`;
+            sliderLine.style.left = `${val}%`;
+            sliderButton.style.left = `${val}%`;
+        }
+
+        // 4. FAQ Toggle Logic
+        function toggleFaq(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('i');
+            
+            // Toggle visibility
+            content.classList.toggle('hidden');
+            
+            // Rotate icon
+            if (content.classList.contains('hidden')) {
+                icon.classList.replace('fa-minus', 'fa-plus');
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                icon.classList.replace('fa-plus', 'fa-minus');
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // 5. Form Submissions
+        // Main Booking Form -> WhatsApp
+        function handleWhatsAppBooking(event) {
             event.preventDefault(); 
             
-            let name, phone, date, treatment;
-
-            if (formType === 'miniForm') {
-                name = document.getElementById('mini-name').value;
-                phone = document.getElementById('mini-phone').value;
-                date = document.getElementById('mini-date').value;
-                treatment = "General Consultation (Quick Form)";
-            } else if (formType === 'mainForm') {
-                name = document.getElementById('main-name').value;
-                phone = document.getElementById('main-phone').value;
-                date = document.getElementById('main-date').value;
-                treatment = document.getElementById('main-treatment').value;
-            }
+            const name = document.getElementById('main-name').value;
+            const phone = document.getElementById('main-phone').value;
+            const treatment = document.getElementById('main-treatment').value;
+            const date = document.getElementById('main-date').value;
 
             const clinicNumber = "919876543210"; 
-            const message = `Hello SmileCare!\n\nI would like to request an appointment.\n\n*Name:* ${name}\n*Phone:* ${phone}\n*Date:* ${date}\n*Treatment:* ${treatment}\n\nPlease confirm my slot.`;
+            const message = `Hello SmileCare!\n\nI want to book an appointment.\n\n*Name:* ${name}\n*Phone:* ${phone}\n*Date:* ${date}\n*Interest:* ${treatment}\n\nPlease confirm my booking.`;
             
-            const encodedMessage = encodeURIComponent(message);
-            
-            const whatsappUrl = `https://wa.me/${clinicNumber}?text=${encodedMessage}`;
-            window.open(whatsappUrl, '_blank');
-            
+            window.open(`https://wa.me/${clinicNumber}?text=${encodeURIComponent(message)}`, '_blank');
             event.target.reset();
         }
 
+        // Quick Call Form (Hero Section)
+        function handleQuickCall(event) {
+            event.preventDefault();
+            const phone = document.getElementById('hero-phone').value;
+            const clinicNumber = "919876543210"; 
+            const message = `URGENT: Please call me back on this number: ${phone}`;
+            
+            window.open(`https://wa.me/${clinicNumber}?text=${encodeURIComponent(message)}`, '_blank');
+            event.target.reset();
+        }
+
+        // Set minimum date to today for the booking form
         const today = new Date().toISOString().split('T')[0];
-        document.getElementById('mini-date').setAttribute('min', today);
         document.getElementById('main-date').setAttribute('min', today);
+
+        // --- SECURITY & ANTI-COPY MEASURES ---
+        
+        // 1. Disable Right-Click (Context Menu)
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+        });
+
+        // 2. Disable Common Developer Tool Keyboard Shortcuts
+        document.addEventListener('keydown', function(e) {
+            // Prevent F12
+            if (e.key === 'F12' || e.keyCode === 123) {
+                e.preventDefault();
+                return false;
+            }
+            // Prevent Ctrl+Shift+I / Ctrl+Shift+J / Ctrl+Shift+C (Windows/Linux)
+            if (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C' || e.key === 'i' || e.key === 'j' || e.key === 'c')) {
+                e.preventDefault();
+                return false;
+            }
+            // Prevent Ctrl+U (View Source)
+            if (e.ctrlKey && (e.key === 'U' || e.key === 'u')) {
+                e.preventDefault();
+                return false;
+            }
+            // Prevent Cmd+Option+I / Cmd+Option+J / Cmd+Option+U (Mac)
+            if (e.metaKey && e.altKey && (e.key === 'I' || e.key === 'J' || e.key === 'U' || e.key === 'i' || e.key === 'j' || e.key === 'u')) {
+                e.preventDefault();
+                return false;
+            }
+            // Prevent Cmd+S / Ctrl+S (Save Page)
+            if ((e.ctrlKey || e.metaKey) && (e.key === 'S' || e.key === 's')) {
+                e.preventDefault();
+                return false;
+            }
+        });
+        
+        // 3. Prevent Dragging Images
+        document.addEventListener('dragstart', function(e) {
+            if (e.target.nodeName.toUpperCase() === "IMG") {
+                e.preventDefault();
+            }
+        });
     </script>
 </body>
 </html>
